@@ -1,0 +1,8 @@
+# What each measured URL (ROUTES in bench/vm-ramp.sh) must contain before anything is timed.
+# route<TAB>minimum count<TAB>fixed string that must occur at least that often in the uncompressed HTML
+/	500	href="/products/
+/	1	href="/products/anatomy-and-figure-drawing"
+/art-books-and-educational-materials	1	href="/products/anatomy-and-figure-drawing"
+/products/anatomy-and-figure-drawing	1	href="/products/anatomy-and-figure-drawing/3d-anatomy-models"
+/products/anatomy-and-figure-drawing/3d-anatomy-models	24	href="/products/anatomy-and-figure-drawing/3d-anatomy-models/
+/products/drawing-accessories/Zipper-Cases/canvas-zipper-tool-bag	1	<h1 id="main-heading" tabindex="-1">Canvas Zipper Tool Bag

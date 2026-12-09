@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-09T15:49:18Z",
+ "mode": "local",
+ "cpu_topology": "cpu0 siblings=0 core=0 package=0 governor=\ncpu1 siblings=1 core=1 package=0 governor=\ncpu2 siblings=2 core=2 package=0 governor=\ncpu3 siblings=3 core=3 package=0 governor=\ncpu4 siblings=4 core=4 package=0 governor=\ncpu5 siblings=5 core=5 package=0 governor=\ncpu6 siblings=6 core=6 package=0 governor=\ncpu7 siblings=7 core=7 package=0 governor=",
+ "harness_rev": "6b10f11",
+ "lscpu": {
+  "Architecture": "x86_64",
+  "CPU(s)": "8",
+  "Vendor ID": "AuthenticAMD",
+  "Model name": "AMD EPYC 9554P 64-Core Processor",
+  "Thread(s) per core": "1",
+  "Core(s) per socket": "8",
+  "Socket(s)": "1",
+  "Hypervisor vendor": "KVM",
+  "Virtualization type": "full",
+  "L1d cache": "128 KiB (4 instances)",
+  "L1i cache": "128 KiB (4 instances)",
+  "L2 cache": "4 MiB (4 instances)",
+  "L3 cache": "32 MiB (1 instance)"
+ },
+ "docker_info": {
+  "server_version": "29.1.3",
+  "os": "Ubuntu 24.04.5 LTS",
+  "ncpu": 8,
+  "mem_total": 16772853760,
+  "cgroup_driver": "systemd",
+  "cgroup_version": "2",
+  "runtime": "runc"
+ },
+ "image": {
+  "id": "sha256:0e699013e787d5526c780d3d30dd8f3f6a1174e487cc92f0a6c1f89f7bb65291",
+  "repo_digests": [
+   "starmaster@sha256:0e699013e787d5526c780d3d30dd8f3f6a1174e487cc92f0a6c1f89f7bb65291"
+  ]
+ },
+ "oha_image": {
+  "id": "sha256:9e8cd7468794d692acda410de42738aa1d2fa0268a5c56d1d58581874ee2b0eb",
+  "repo_digests": [
+   "ghcr.io/hatoo/oha@sha256:9e8cd7468794d692acda410de42738aa1d2fa0268a5c56d1d58581874ee2b0eb"
+  ]
+ },
+ "helper_image": {
+  "id": "sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f",
+  "repo_digests": [
+   "alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f"
+  ]
+ },
+ "runtimes": [
+  "node v24.22.3",
+  "node v24.22.3",
+  "bun 1.4.4",
+  "data-faster-go"
+ ]
+}

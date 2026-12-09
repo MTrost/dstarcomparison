@@ -1,0 +1,222 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: open-letter bench <bench@localhost>
+Date: Wed, 9 Dec 2026 13:05:36 +0100
+Subject: [PATCH] starmaster: opt-in rendered-page cache (PAGE_CACHE=1)
+
+Adds app/middleware/page-cache.ts and places it after telemetry and the
+security headers and before compression in app/router.ts. Off unless
+PAGE_CACHE=1; the router is then unchanged. Used by the open-letter
+benchmark (dstarcomparison nix/remix-page-cache.patch).
+---
+ demos/starmaster/app/middleware/page-cache.ts | 181 ++++++++++++++++++
+ demos/starmaster/app/router.ts                |   2 +
+ 2 files changed, 183 insertions(+)
+ create mode 100644 demos/starmaster/app/middleware/page-cache.ts
+
+diff --git a/demos/starmaster/app/middleware/page-cache.ts b/demos/starmaster/app/middleware/page-cache.ts
+new file mode 100644
+index 000000000..14c605f89
+--- /dev/null
++++ b/demos/starmaster/app/middleware/page-cache.ts
+@@ -0,0 +1,181 @@
++import { AcceptEncoding } from 'remix/headers/accept-encoding'
++import type { Middleware } from 'remix/router'
++
++// Opt-in rendered-page cache (PAGE_CACHE=1), added for the open-letter benchmark. Off by default:
++// router.ts then leaves it out of the middleware list and every request renders as shipped.
++//
++// It sits after recordTelemetry() and securityHeaders() and before compression(), so:
++// - per-request work stays per request on a hit: telemetry's timing and page view, a fresh
++//   tab_id cookie for a visitor without one, the security headers;
++// - the stored body is the compressed representation, one entry per negotiated encoding, and a
++//   hit skips compression, the session, auth, the shell state, csp() and render().
++//
++// Hits only for anonymous catalog pages: GET or HEAD of home, collection, category, subcategory
++// and product pages, from a request without any Cookie header (no session, no cart, no tab_id;
++// a guest with a cart or a signed-in user always carries a cookie). Stored only when the rendered
++// response is 200 or 404 text/html without Set-Cookie. The key is the path, the full query string
++// and the content encoding the request negotiates with compression()'s rule; Vary and every other
++// header of the render are kept with the body.
++//
++// CSP: the body carries the nonce of the render that produced it, and the stored
++// Content-Security-Policy header (set by csp() inside the cache) carries the same nonce, so a hit
++// is consistent. The trade-off, as in the Datastar page cache: every visitor of one entry shares
++// that nonce until it expires (PAGE_CACHE_TTL_MS). Acceptable only because these pages render no
++// user-supplied content (seeded catalog data only).
++//
++// Freshness: the catalog is static at runtime (seeded once; the pages show no stock, counts or
++// other mutable data), so a TTL bounds staleness; entries are evicted oldest-used first beyond
++// PAGE_CACHE_MAX. There is no request coalescing: concurrent misses each render.
++//
++// PAGE_CACHE_PROBE=1 adds X-Page-Cache: hit | render | bypass, for verification only.
++
++export const pageCacheEnabled = process.env.PAGE_CACHE === '1'
++
++const ttlMs = Number(process.env.PAGE_CACHE_TTL_MS ?? 600_000)
++const maxEntries = Number(process.env.PAGE_CACHE_MAX ?? 20_000)
++const probe = process.env.PAGE_CACHE_PROBE === '1'
++
++// compression()'s encodings, in its order of preference (router.ts uses the default).
++const encodings = ['br', 'gzip', 'deflate']
++
++// First path segments that are not catalog pages, though /:collection would match some of them.
++const nonCatalog = new Set([
++  'analytics',
++  'api',
++  'architecture',
++  'assets',
++  'auth',
++  'favicon.ico',
++  'favicon.svg',
++  'healthz',
++  'img',
++  'live',
++  'order',
++  'order-history',
++  'products',
++  'styles.css',
++  'wishlist',
++])
++
++interface Entry {
++  expires: number
++  status: number
++  statusText: string
++  headers: [string, string][]
++  body: Uint8Array<ArrayBuffer>
++}
++
++const cache = new Map<string, Entry>()
++
++export function pageCache(): Middleware {
++  return async (context, next) => {
++    let { request, url } = context
++    let encoding = negotiateEncoding(request.headers.get('Accept-Encoding'))
++    if (
++      (request.method !== 'GET' && request.method !== 'HEAD') ||
++      request.headers.has('Cookie') ||
++      !isCatalogPath(url.pathname) ||
++      encoding === null
++    ) {
++      return label(await next(), 'bypass')
++    }
++
++    let key = `${url.pathname}${url.search}|${encoding}`
++    let entry = cache.get(key)
++    if (entry && entry.expires > Date.now()) {
++      cache.delete(key)
++      cache.set(key, entry)
++      let headers = new Headers(entry.headers)
++      if (probe) headers.set('X-Page-Cache', 'hit')
++      return new Response(request.method === 'HEAD' ? null : entry.body, {
++        status: entry.status,
++        statusText: entry.statusText,
++        headers,
++      })
++    }
++    if (entry) cache.delete(key)
++
++    let response = await next()
++    if (
++      request.method !== 'GET' ||
++      !response.body ||
++      (response.status !== 200 && response.status !== 404) ||
++      !isHtml(response) ||
++      response.headers.has('Set-Cookie') ||
++      (response.headers.get('Content-Encoding') ?? 'identity') !== encoding
++    ) {
++      return label(response, 'bypass')
++    }
++
++    // Stream the render to this client as usual and keep a copy; store it once it is complete.
++    let { status, statusText } = response
++    let stored: [string, string][] = [...response.headers]
++    let chunks: Uint8Array[] = []
++    let body = response.body.pipeThrough(
++      new TransformStream<Uint8Array, Uint8Array>({
++        transform(chunk, controller) {
++          chunks.push(chunk)
++          controller.enqueue(chunk)
++        },
++        flush() {
++          cache.set(key, {
++            expires: Date.now() + ttlMs,
++            status,
++            statusText,
++            headers: stored,
++            body: concat(chunks),
++          })
++          while (cache.size > maxEntries) cache.delete(cache.keys().next().value!)
++        },
++      }),
++    )
++    let headers = new Headers(response.headers)
++    if (probe) headers.set('X-Page-Cache', 'render')
++    return new Response(body, { status, statusText, headers })
++  }
++}
++
++function isCatalogPath(pathname: string): boolean {
++  if (pathname === '/') return true
++  let segments = pathname.slice(1).split('/')
++  if (segments.includes('')) return false
++  if (segments[0] === 'products') return segments.length >= 2 && segments.length <= 4
++  return segments.length === 1 && !nonCatalog.has(segments[0])
++}
++
++// The same negotiation as compressResponse() (remix/response/compress): no header or an empty one
++// is identity; null when the client refuses every encoding, identity included (compression
++// answers 406, which is never cached).
++function negotiateEncoding(header: string | null): string | null {
++  if (!header) return 'identity'
++  let acceptEncoding = AcceptEncoding.from(header)
++  if (acceptEncoding.encodings.length === 0) return 'identity'
++  let preferred = acceptEncoding.getPreferred(encodings)
++  if (preferred) return preferred
++  return acceptEncoding.accepts('identity') ? 'identity' : null
++}
++
++function isHtml(response: Response): boolean {
++  return (
++    response.headers.get('Content-Type')?.split(';', 1)[0]?.trim().toLowerCase() === 'text/html'
++  )
++}
++
++function label(response: Response, value: string): Response {
++  if (!probe) return response
++  let labeled = new Response(response.body, response)
++  labeled.headers.set('X-Page-Cache', value)
++  return labeled
++}
++
++function concat(chunks: Uint8Array[]): Uint8Array<ArrayBuffer> {
++  let length = 0
++  for (let chunk of chunks) length += chunk.byteLength
++  let body = new Uint8Array(length)
++  let offset = 0
++  for (let chunk of chunks) {
++    body.set(chunk, offset)
++    offset += chunk.byteLength
++  }
++  return body
++}
+diff --git a/demos/starmaster/app/router.ts b/demos/starmaster/app/router.ts
+index 80b072187..30a9c4d8c 100644
+--- a/demos/starmaster/app/router.ts
++++ b/demos/starmaster/app/router.ts
+@@ -22,6 +22,7 @@ import wishlistController from './actions/wishlist/controller.tsx'
+ import { loadAssetEntry } from './middleware/asset-entry.ts'
+ import { loadAuth } from './middleware/auth.ts'
+ import { loadDatabase } from './middleware/database.ts'
++import { pageCache, pageCacheEnabled } from './middleware/page-cache.ts'
+ import { securityHeaders } from './middleware/security.ts'
+ import { sessionCookie, sessionStorage } from './middleware/session.ts'
+ import { loadShellState, recordTelemetry } from './middleware/telemetry.ts'
+@@ -50,6 +51,7 @@ export function createStarMasterRouter(options?: StarMasterRouterOptions) {
+       ...(process.env.NODE_ENV === 'development' ? [logger()] : []),
+       recordTelemetry(),
+       securityHeaders(),
++      ...(pageCacheEnabled ? [pageCache()] : []),
+       compression({
+         brotli: {
+           params: {

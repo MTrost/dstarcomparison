@@ -1,0 +1,66 @@
+[
+  {
+    "id": "bun-string-raw-escape",
+    "pairs": ["remix~remix-bun", "remix~remix-bun-native"],
+    "reason": "Bun 1.4.4 escapes non-ASCII characters inside String.raw template literals (repro: `bun -e 'console.log(String.raw`a › b`)'` prints `a \\u203A b`, Node prints `a › b`). The Remix demo builds its CSS with String.raw (app/ui/styles.ts), so under Bun the breadcrumb separator renders as the text \"u203A\" instead of \"›\" (checked in Chrome: getComputedStyle(li, '::before').content). Remix is run unchanged on purpose.",
+    "body": { "a": ".breadcrumb li + li::before { content: \"›\";", "b": ".breadcrumb li + li::before { content: \"\\u203A\";" }
+  },
+  {
+    "id": "bun-string-raw-escape",
+    "pairs": ["tuned~tuned-node"],
+    "reason": "The same Bun 1.4.4 String.raw escape in the Datastar app, whose src/ui/styles.ts is a verbatim copy of the Remix CSS. Here Bun is side A (tuned) and Node side B (tuned-node), so the strings are the other way round.",
+    "body": { "a": ".breadcrumb li + li::before { content: \"\\u203A\";", "b": ".breadcrumb li + li::before { content: \"›\";" }
+  },
+  {
+    "id": "bun-plain-404-headers",
+    "pairs": ["remix~remix-bun"],
+    "reason": "Remix answers unfingerprinted import-map keys under /assets/ with `new Response('Not Found', {status: 404})`. Under Bun that response has no implicit Content-Type, so the compression middleware leaves it alone. Browsers and the load test never request these URLs; equiv.mjs finds them because it crawls every /assets/ string, import-map keys included.",
+    "status": 404,
+    "diffs": [
+      "header vary: Accept-Encoding | -",
+      "header content-type: text/plain;charset=UTF-8 | -",
+      "header content-encoding: br | -",
+      "header accept-ranges: none | -"
+    ]
+  },
+  {
+    "id": "bun-native-plain-404-headers",
+    "pairs": ["remix~remix-bun-native"],
+    "reason": "Same 404 responses as bun-plain-404-headers, served through Bun.serve: Bun adds a lower-case `text/plain;charset=utf-8` Content-Type, and the compression middleware still leaves the response uncompressed.",
+    "status": 404,
+    "diffs": [
+      "header vary: Accept-Encoding | -",
+      "header content-type: text/plain;charset=UTF-8 | text/plain;charset=utf-8",
+      "header content-encoding: br | -",
+      "header accept-ranges: none | -"
+    ]
+  },
+  {
+    "id": "datastar-cache-etag",
+    "pairs": ["tuned-cache-on~tuned-cache-off"],
+    "reason": "The as-shipped Datastar page cache (PAGE_CACHE=1, side A) adds a validator, ETag W/\"hash-version\" (datastar-js/src/app/page-cache.ts), over a body that carries the entry's nonce, so equiv.mjs masks its value; the render path (PAGE_CACHE=0, side B, renderPage) sends no ETag. The bodies are equal once nonces are masked. Only this one header diff on a 200 is accepted: a body diff, any other header, or an ETag on the off side still fails.",
+    "status": 200,
+    "diffs": ["header etag: <etag of a body with random values> | -"]
+  },
+  {
+    "id": "datastar-cache-etag",
+    "pairs": ["tuned-node-cache-on~tuned-node-cache-off"],
+    "reason": "The same app run by Node: the page cache (PAGE_CACHE=1, side A) adds ETag W/\"hash-version\" over a body with the entry's nonce; the render path (PAGE_CACHE=0, side B) sends none. Bodies are equal once nonces are masked. Only this one header diff on a 200 is accepted.",
+    "status": 200,
+    "diffs": ["header etag: <etag of a body with random values> | -"]
+  },
+  {
+    "id": "datastar-cache-etag-404",
+    "pairs": ["tuned-cache-on~tuned-cache-off"],
+    "reason": "The Datastar page cache also stores 404 catalog pages (renderCachedPage with collectionHttpStatus and the like), with the same ETag W/\"hash-version\" over a body that carries the entry's nonce (side A, PAGE_CACHE=1); the render path (side B, PAGE_CACHE=0) sends none. Bodies are equal once nonces are masked. Only this one header diff on a 404 is accepted.",
+    "status": 404,
+    "diffs": ["header etag: <etag of a body with random values> | -"]
+  },
+  {
+    "id": "datastar-cache-etag-404",
+    "pairs": ["tuned-node-cache-on~tuned-node-cache-off"],
+    "reason": "The same app run by Node: the page cache also stores 404 catalog pages with ETag W/\"hash-version\" over a body with the entry's nonce (side A, PAGE_CACHE=1); the render path (side B, PAGE_CACHE=0) sends none. Bodies are equal once nonces are masked. Only this one header diff on a 404 is accepted.",
+    "status": 404,
+    "diffs": ["header etag: <etag of a body with random values> | -"]
+  }
+]

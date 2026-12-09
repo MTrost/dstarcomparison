@@ -1,0 +1,40 @@
+{
+ "conns": 2048,
+ "seconds": 15.02,
+ "rps": 447,
+ "error_pct": 0,
+ "p50_ms": 670.55,
+ "p95_ms": 1271.82,
+ "p99_ms": 6289.16,
+ "cpu_cores": 1.865,
+ "store_cgroup_cores": 1.86,
+ "rss_peak_mb": 948,
+ "store": "remix",
+ "workers": 1,
+ "app_vcpus": 2,
+ "page_cache": "0",
+ "cache": "off",
+ "as_shipped": true,
+ "app_busy_cores": 1.865,
+ "app_busy_per_vcpu": [
+  0.936,
+  0.928
+ ],
+ "app_steal_pct": 2.07,
+ "load_busy_cores": 0.055,
+ "load_busy_pct": 1.4,
+ "load_steal_pct": 0.21,
+ "load_cgroup_cores": 0.033,
+ "store_procs": 1,
+ "store_threads": 17,
+ "procs_cpu": [
+  {
+   "role": "main",
+   "cpu_s": 28.33
+  }
+ ],
+ "oha_exit": 0,
+ "flags": [
+  "steal"
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-09T16:44:25Z",
+ "app_cpus": "0,2",
+ "load_cpus": "4-7",
+ "seconds": 10,
+ "helper_image": "alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f",
+ "meaning": "usable capacity of the allocated vCPUs (0,2) relative to one of them; no statement about physical cores or SMT placement",
+ "idle": {
+  "runs": [
+   {
+    "cpus": "0",
+    "workers": 1,
+    "ops_per_s": 2477701
+   },
+   {
+    "cpus": "0,2",
+    "workers": 2,
+    "ops_per_s": 4967721
+   },
+   {
+    "cpus": "2",
+    "workers": 1,
+    "ops_per_s": 2453386
+   }
+  ],
+  "one_vcpu_ops_per_s": 2477701,
+  "all_vcpus_ops_per_s": 4967721,
+  "ratio": 2
+ },
+ "load_busy": {
+  "runs": [
+   {
+    "cpus": "0",
+    "workers": 1,
+    "ops_per_s": 2450980
+   },
+   {
+    "cpus": "0,2",
+    "workers": 2,
+    "ops_per_s": 4545672
+   },
+   {
+    "cpus": "2",
+    "workers": 1,
+    "ops_per_s": 2446184
+   }
+  ],
+  "one_vcpu_ops_per_s": 2450980,
+  "all_vcpus_ops_per_s": 4545672,
+  "ratio": 1.85
+ }
+}

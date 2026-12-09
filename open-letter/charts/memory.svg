@@ -1,0 +1,331 @@
+<svg class="chart scale-log chart-wide" viewBox="0 0 640 300" role="img" aria-labelledby="memory-log-t">
+<title id="memory-log-t">Peak memory of the app (MB, log scale)</title>
+<text x="64" y="18" class="chart-title">Peak memory of the app (MB, log scale)</text>
+<line x1="64" x2="490" y1="256.0" y2="256.0" class="chart-grid"/>
+<text x="56" y="260.0" class="chart-axis" text-anchor="end">10</text>
+<line x1="64" x2="490" y1="182.7" y2="182.7" class="chart-grid"/>
+<text x="56" y="186.7" class="chart-axis" text-anchor="end">100</text>
+<line x1="64" x2="490" y1="109.3" y2="109.3" class="chart-grid"/>
+<text x="56" y="113.3" class="chart-axis" text-anchor="end">1,000</text>
+<line x1="64" x2="490" y1="36.0" y2="36.0" class="chart-grid"/>
+<text x="56" y="40.0" class="chart-axis" text-anchor="end">10,000</text>
+<text x="167.8" y="276" class="chart-axis" text-anchor="middle">500</text>
+<text x="271.9" y="276" class="chart-axis" text-anchor="middle">1,000</text>
+<text x="376.0" y="276" class="chart-axis" text-anchor="middle">1,500</text>
+<text x="480.0" y="276" class="chart-axis" text-anchor="middle">2,000</text>
+<text x="277.0" y="294" class="chart-axis" text-anchor="middle">connections per app</text>
+<polyline points="64.0,194.5 64.6,232.4 65.5,232.4 67.1,232.4 70.5,230.9 77.1,229.5 90.4,225.6 117.1,219.0 143.7,213.5 170.3,208.8 197.0,204.7 223.6,201.1 250.3,197.9 276.9,195.9 330.2,195.4 383.4,195.4 436.7,195.4 490.0,195.4" fill="none" stroke="rgb(var(--ch-edge))" stroke-width="2.5"/>
+<circle cx="64.0" cy="194.5" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1 connections: 69 MB</title></circle>
+<circle cx="64.6" cy="232.4" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 4 connections: 21 MB</title></circle>
+<circle cx="65.5" cy="232.4" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 8 connections: 21 MB</title></circle>
+<circle cx="67.1" cy="232.4" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 16 connections: 21 MB</title></circle>
+<circle cx="70.5" cy="230.9" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 32 connections: 22 MB</title></circle>
+<circle cx="77.1" cy="229.5" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 64 connections: 23 MB</title></circle>
+<circle cx="90.4" cy="225.6" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 128 connections: 26 MB</title></circle>
+<circle cx="117.1" cy="219.0" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 256 connections: 32 MB</title></circle>
+<circle cx="143.7" cy="213.5" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 384 connections: 38 MB</title></circle>
+<circle cx="170.3" cy="208.8" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 512 connections: 44 MB</title></circle>
+<circle cx="197.0" cy="204.7" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 640 connections: 50 MB</title></circle>
+<circle cx="223.6" cy="201.1" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 768 connections: 56 MB</title></circle>
+<circle cx="250.3" cy="197.9" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 896 connections: 62 MB</title></circle>
+<circle cx="276.9" cy="195.9" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1024 connections: 66 MB</title></circle>
+<circle cx="330.2" cy="195.4" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1280 connections: 67 MB</title></circle>
+<circle cx="383.4" cy="195.4" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1536 connections: 67 MB</title></circle>
+<circle cx="436.7" cy="195.4" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1792 connections: 67 MB</title></circle>
+<circle cx="490.0" cy="195.4" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 2048 connections: 67 MB</title></circle>
+<polyline points="64.0,191.0 64.6,175.6 65.5,158.6 67.1,151.7 70.5,146.8 77.1,139.2 90.4,139.2 117.1,140.4 143.7,179.1 170.3,127.3 197.0,160.6 223.6,155.2 250.3,144.0 276.9,135.0 330.2,139.2 383.4,136.0 436.7,136.4 490.0,132.2" fill="none" stroke="rgb(var(--ch-prompt))" stroke-width="2.5"/>
+<circle cx="64.0" cy="191.0" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1 connections: 77 MB</title></circle>
+<circle cx="64.6" cy="175.6" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 4 connections: 125 MB</title></circle>
+<circle cx="65.5" cy="158.6" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 8 connections: 213 MB</title></circle>
+<circle cx="67.1" cy="151.7" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 16 connections: 264 MB</title></circle>
+<circle cx="70.5" cy="146.8" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 32 connections: 308 MB</title></circle>
+<circle cx="77.1" cy="139.2" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 64 connections: 391 MB</title></circle>
+<circle cx="90.4" cy="139.2" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 128 connections: 392 MB</title></circle>
+<circle cx="117.1" cy="140.4" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 256 connections: 377 MB</title></circle>
+<circle cx="143.7" cy="179.1" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 384 connections: 112 MB</title></circle>
+<circle cx="170.3" cy="127.3" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 512 connections: 569 MB</title></circle>
+<circle cx="197.0" cy="160.6" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 640 connections: 200 MB</title></circle>
+<circle cx="223.6" cy="155.2" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 768 connections: 237 MB</title></circle>
+<circle cx="250.3" cy="144.0" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 896 connections: 337 MB</title></circle>
+<circle cx="276.9" cy="135.0" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1024 connections: 447 MB</title></circle>
+<circle cx="330.2" cy="139.2" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1280 connections: 391 MB</title></circle>
+<circle cx="383.4" cy="136.0" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1536 connections: 433 MB</title></circle>
+<circle cx="436.7" cy="136.4" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1792 connections: 428 MB</title></circle>
+<circle cx="490.0" cy="132.2" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 2048 connections: 487 MB</title></circle>
+<polyline points="64.0,145.3 64.6,144.3 65.5,143.0 67.1,141.2 70.5,139.7 77.1,137.9 90.4,126.5 117.1,115.8 143.7,123.1 170.3,107.5 197.0,113.3 223.6,105.4 250.3,93.1 276.9,92.5 330.2,89.4 383.4,88.1 436.7,85.4 490.0,92.5" fill="none" stroke="#ff3c32" stroke-width="2.5"/>
+<circle cx="64.0" cy="145.3" r="4" fill="#ff3c32"><title>Remix (Node), 1 connections: 323 MB</title></circle>
+<circle cx="64.6" cy="144.3" r="4" fill="#ff3c32"><title>Remix (Node), 4 connections: 334 MB</title></circle>
+<circle cx="65.5" cy="143.0" r="4" fill="#ff3c32"><title>Remix (Node), 8 connections: 348 MB</title></circle>
+<circle cx="67.1" cy="141.2" r="4" fill="#ff3c32"><title>Remix (Node), 16 connections: 368 MB</title></circle>
+<circle cx="70.5" cy="139.7" r="4" fill="#ff3c32"><title>Remix (Node), 32 connections: 386 MB</title></circle>
+<circle cx="77.1" cy="137.9" r="4" fill="#ff3c32"><title>Remix (Node), 64 connections: 408 MB</title></circle>
+<circle cx="90.4" cy="126.5" r="4" fill="#ff3c32"><title>Remix (Node), 128 connections: 584 MB</title></circle>
+<circle cx="117.1" cy="115.8" r="4" fill="#ff3c32"><title>Remix (Node), 256 connections: 816 MB</title></circle>
+<circle cx="143.7" cy="123.1" r="4" fill="#ff3c32"><title>Remix (Node), 384 connections: 650 MB</title></circle>
+<circle cx="170.3" cy="107.5" r="4" fill="#ff3c32"><title>Remix (Node), 512 connections: 1,058 MB</title></circle>
+<circle cx="197.0" cy="113.3" r="4" fill="#ff3c32"><title>Remix (Node), 640 connections: 883 MB</title></circle>
+<circle cx="223.6" cy="105.4" r="4" fill="#ff3c32"><title>Remix (Node), 768 connections: 1,131 MB</title></circle>
+<circle cx="250.3" cy="93.1" r="4" fill="#ff3c32"><title>Remix (Node), 896 connections: 1,665 MB</title></circle>
+<circle cx="276.9" cy="92.5" r="4" fill="#ff3c32"><title>Remix (Node), 1024 connections: 1,699 MB</title></circle>
+<circle cx="330.2" cy="89.4" r="4" fill="#ff3c32"><title>Remix (Node), 1280 connections: 1,867 MB</title></circle>
+<circle cx="383.4" cy="88.1" r="4" fill="#ff3c32"><title>Remix (Node), 1536 connections: 1,947 MB</title></circle>
+<circle cx="436.7" cy="85.4" r="4" fill="#ff3c32"><title>Remix (Node), 1792 connections: 2,122 MB</title></circle>
+<circle cx="490.0" cy="92.5" r="4" fill="#ff3c32"><title>Remix (Node), 2048 connections: 1,698 MB</title></circle>
+<line x1="496" x2="508" y1="92.5" y2="92.5" stroke="#ff3c32" stroke-width="3"/>
+<text x="512" y="96.5" class="chart-label" fill="var(--color-text-strong)">Remix (Node) 1,698</text>
+<line x1="496" x2="508" y1="132.2" y2="132.2" stroke="rgb(var(--ch-prompt))" stroke-width="3"/>
+<text x="512" y="136.2" class="chart-label" fill="var(--color-text-strong)">Datastar (Bun) 487</text>
+<line x1="496" x2="508" y1="195.4" y2="195.4" stroke="rgb(var(--ch-edge))" stroke-width="3"/>
+<text x="512" y="199.4" class="chart-label" fill="var(--color-text-strong)">Datastar (Go) 67</text>
+</svg>
+
+<svg class="chart scale-linear chart-wide" viewBox="0 0 640 300" role="img" aria-labelledby="memory-lin-t">
+<title id="memory-lin-t">Peak memory of the app (MB)</title>
+<text x="64" y="18" class="chart-title">Peak memory of the app (MB)</text>
+<line x1="64" x2="490" y1="256.0" y2="256.0" class="chart-grid"/>
+<text x="56" y="260.0" class="chart-axis" text-anchor="end">0</text>
+<line x1="64" x2="490" y1="212.0" y2="212.0" class="chart-grid"/>
+<text x="56" y="216.0" class="chart-axis" text-anchor="end">500</text>
+<line x1="64" x2="490" y1="168.0" y2="168.0" class="chart-grid"/>
+<text x="56" y="172.0" class="chart-axis" text-anchor="end">1,000</text>
+<line x1="64" x2="490" y1="124.0" y2="124.0" class="chart-grid"/>
+<text x="56" y="128.0" class="chart-axis" text-anchor="end">1,500</text>
+<line x1="64" x2="490" y1="80.0" y2="80.0" class="chart-grid"/>
+<text x="56" y="84.0" class="chart-axis" text-anchor="end">2,000</text>
+<line x1="64" x2="490" y1="36.0" y2="36.0" class="chart-grid"/>
+<text x="56" y="40.0" class="chart-axis" text-anchor="end">2,500</text>
+<text x="167.8" y="276" class="chart-axis" text-anchor="middle">500</text>
+<text x="271.9" y="276" class="chart-axis" text-anchor="middle">1,000</text>
+<text x="376.0" y="276" class="chart-axis" text-anchor="middle">1,500</text>
+<text x="480.0" y="276" class="chart-axis" text-anchor="middle">2,000</text>
+<text x="277.0" y="294" class="chart-axis" text-anchor="middle">connections per app</text>
+<polyline points="64.0,249.9 64.6,254.2 65.5,254.2 67.1,254.2 70.5,254.1 77.1,254.0 90.4,253.7 117.1,253.2 143.7,252.7 170.3,252.1 197.0,251.6 223.6,251.1 250.3,250.5 276.9,250.2 330.2,250.1 383.4,250.1 436.7,250.1 490.0,250.1" fill="none" stroke="rgb(var(--ch-edge))" stroke-width="2.5"/>
+<circle cx="64.0" cy="249.9" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1 connections: 69 MB</title></circle>
+<circle cx="64.6" cy="254.2" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 4 connections: 21 MB</title></circle>
+<circle cx="65.5" cy="254.2" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 8 connections: 21 MB</title></circle>
+<circle cx="67.1" cy="254.2" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 16 connections: 21 MB</title></circle>
+<circle cx="70.5" cy="254.1" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 32 connections: 22 MB</title></circle>
+<circle cx="77.1" cy="254.0" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 64 connections: 23 MB</title></circle>
+<circle cx="90.4" cy="253.7" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 128 connections: 26 MB</title></circle>
+<circle cx="117.1" cy="253.2" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 256 connections: 32 MB</title></circle>
+<circle cx="143.7" cy="252.7" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 384 connections: 38 MB</title></circle>
+<circle cx="170.3" cy="252.1" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 512 connections: 44 MB</title></circle>
+<circle cx="197.0" cy="251.6" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 640 connections: 50 MB</title></circle>
+<circle cx="223.6" cy="251.1" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 768 connections: 56 MB</title></circle>
+<circle cx="250.3" cy="250.5" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 896 connections: 62 MB</title></circle>
+<circle cx="276.9" cy="250.2" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1024 connections: 66 MB</title></circle>
+<circle cx="330.2" cy="250.1" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1280 connections: 67 MB</title></circle>
+<circle cx="383.4" cy="250.1" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1536 connections: 67 MB</title></circle>
+<circle cx="436.7" cy="250.1" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1792 connections: 67 MB</title></circle>
+<circle cx="490.0" cy="250.1" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 2048 connections: 67 MB</title></circle>
+<polyline points="64.0,249.2 64.6,245.0 65.5,237.3 67.1,232.8 70.5,228.9 77.1,221.6 90.4,221.5 117.1,222.8 143.7,246.1 170.3,205.9 197.0,238.4 223.6,235.1 250.3,226.3 276.9,216.7 330.2,221.6 383.4,217.9 436.7,218.3 490.0,213.1" fill="none" stroke="rgb(var(--ch-prompt))" stroke-width="2.5"/>
+<circle cx="64.0" cy="249.2" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1 connections: 77 MB</title></circle>
+<circle cx="64.6" cy="245.0" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 4 connections: 125 MB</title></circle>
+<circle cx="65.5" cy="237.3" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 8 connections: 213 MB</title></circle>
+<circle cx="67.1" cy="232.8" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 16 connections: 264 MB</title></circle>
+<circle cx="70.5" cy="228.9" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 32 connections: 308 MB</title></circle>
+<circle cx="77.1" cy="221.6" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 64 connections: 391 MB</title></circle>
+<circle cx="90.4" cy="221.5" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 128 connections: 392 MB</title></circle>
+<circle cx="117.1" cy="222.8" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 256 connections: 377 MB</title></circle>
+<circle cx="143.7" cy="246.1" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 384 connections: 112 MB</title></circle>
+<circle cx="170.3" cy="205.9" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 512 connections: 569 MB</title></circle>
+<circle cx="197.0" cy="238.4" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 640 connections: 200 MB</title></circle>
+<circle cx="223.6" cy="235.1" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 768 connections: 237 MB</title></circle>
+<circle cx="250.3" cy="226.3" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 896 connections: 337 MB</title></circle>
+<circle cx="276.9" cy="216.7" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1024 connections: 447 MB</title></circle>
+<circle cx="330.2" cy="221.6" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1280 connections: 391 MB</title></circle>
+<circle cx="383.4" cy="217.9" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1536 connections: 433 MB</title></circle>
+<circle cx="436.7" cy="218.3" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1792 connections: 428 MB</title></circle>
+<circle cx="490.0" cy="213.1" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 2048 connections: 487 MB</title></circle>
+<polyline points="64.0,227.6 64.6,226.6 65.5,225.4 67.1,223.6 70.5,222.0 77.1,220.1 90.4,204.6 117.1,184.2 143.7,198.8 170.3,162.9 197.0,178.3 223.6,156.5 250.3,109.5 276.9,106.5 330.2,91.7 383.4,84.7 436.7,69.3 490.0,106.6" fill="none" stroke="#ff3c32" stroke-width="2.5"/>
+<circle cx="64.0" cy="227.6" r="4" fill="#ff3c32"><title>Remix (Node), 1 connections: 323 MB</title></circle>
+<circle cx="64.6" cy="226.6" r="4" fill="#ff3c32"><title>Remix (Node), 4 connections: 334 MB</title></circle>
+<circle cx="65.5" cy="225.4" r="4" fill="#ff3c32"><title>Remix (Node), 8 connections: 348 MB</title></circle>
+<circle cx="67.1" cy="223.6" r="4" fill="#ff3c32"><title>Remix (Node), 16 connections: 368 MB</title></circle>
+<circle cx="70.5" cy="222.0" r="4" fill="#ff3c32"><title>Remix (Node), 32 connections: 386 MB</title></circle>
+<circle cx="77.1" cy="220.1" r="4" fill="#ff3c32"><title>Remix (Node), 64 connections: 408 MB</title></circle>
+<circle cx="90.4" cy="204.6" r="4" fill="#ff3c32"><title>Remix (Node), 128 connections: 584 MB</title></circle>
+<circle cx="117.1" cy="184.2" r="4" fill="#ff3c32"><title>Remix (Node), 256 connections: 816 MB</title></circle>
+<circle cx="143.7" cy="198.8" r="4" fill="#ff3c32"><title>Remix (Node), 384 connections: 650 MB</title></circle>
+<circle cx="170.3" cy="162.9" r="4" fill="#ff3c32"><title>Remix (Node), 512 connections: 1,058 MB</title></circle>
+<circle cx="197.0" cy="178.3" r="4" fill="#ff3c32"><title>Remix (Node), 640 connections: 883 MB</title></circle>
+<circle cx="223.6" cy="156.5" r="4" fill="#ff3c32"><title>Remix (Node), 768 connections: 1,131 MB</title></circle>
+<circle cx="250.3" cy="109.5" r="4" fill="#ff3c32"><title>Remix (Node), 896 connections: 1,665 MB</title></circle>
+<circle cx="276.9" cy="106.5" r="4" fill="#ff3c32"><title>Remix (Node), 1024 connections: 1,699 MB</title></circle>
+<circle cx="330.2" cy="91.7" r="4" fill="#ff3c32"><title>Remix (Node), 1280 connections: 1,867 MB</title></circle>
+<circle cx="383.4" cy="84.7" r="4" fill="#ff3c32"><title>Remix (Node), 1536 connections: 1,947 MB</title></circle>
+<circle cx="436.7" cy="69.3" r="4" fill="#ff3c32"><title>Remix (Node), 1792 connections: 2,122 MB</title></circle>
+<circle cx="490.0" cy="106.6" r="4" fill="#ff3c32"><title>Remix (Node), 2048 connections: 1,698 MB</title></circle>
+<line x1="496" x2="508" y1="106.6" y2="106.6" stroke="#ff3c32" stroke-width="3"/>
+<text x="512" y="110.6" class="chart-label" fill="var(--color-text-strong)">Remix (Node) 1,698</text>
+<line x1="496" x2="508" y1="213.1" y2="213.1" stroke="rgb(var(--ch-prompt))" stroke-width="3"/>
+<text x="512" y="217.1" class="chart-label" fill="var(--color-text-strong)">Datastar (Bun) 487</text>
+<line x1="496" x2="508" y1="250.1" y2="250.1" stroke="rgb(var(--ch-edge))" stroke-width="3"/>
+<text x="512" y="254.1" class="chart-label" fill="var(--color-text-strong)">Datastar (Go) 67</text>
+</svg>
+
+<svg class="chart scale-log chart-narrow" viewBox="0 0 400 370" role="img" aria-labelledby="memory-log-n-t">
+<title id="memory-log-n-t">Peak memory of the app (MB, log scale)</title>
+<text x="64" y="18" class="chart-title">Peak memory of the app (MB, log scale)</text>
+<line x1="64" x2="384" y1="256.0" y2="256.0" class="chart-grid"/>
+<text x="56" y="260.0" class="chart-axis" text-anchor="end">10</text>
+<line x1="64" x2="384" y1="188.7" y2="188.7" class="chart-grid"/>
+<text x="56" y="192.7" class="chart-axis" text-anchor="end">100</text>
+<line x1="64" x2="384" y1="121.3" y2="121.3" class="chart-grid"/>
+<text x="56" y="125.3" class="chart-axis" text-anchor="end">1,000</text>
+<line x1="64" x2="384" y1="54.0" y2="54.0" class="chart-grid"/>
+<text x="56" y="58.0" class="chart-axis" text-anchor="end">10,000</text>
+<text x="142.0" y="276" class="chart-axis" text-anchor="middle">500</text>
+<text x="220.2" y="276" class="chart-axis" text-anchor="middle">1,000</text>
+<text x="298.3" y="276" class="chart-axis" text-anchor="middle">1,500</text>
+<text x="376.5" y="276" class="chart-axis" text-anchor="middle">2,000</text>
+<text x="224.0" y="294" class="chart-axis" text-anchor="middle">connections per app</text>
+<polyline points="64.0,199.5 64.5,234.3 65.1,234.3 66.3,234.3 68.8,232.9 73.8,231.6 83.9,228.1 103.9,222.0 123.9,217.0 143.9,212.7 163.9,208.9 183.9,205.6 203.9,202.6 223.9,200.8 263.9,200.4 304.0,200.4 344.0,200.4 384.0,200.4" fill="none" stroke="rgb(var(--ch-edge))" stroke-width="2.5"/>
+<circle cx="64.0" cy="199.5" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1 connections: 69 MB</title></circle>
+<circle cx="64.5" cy="234.3" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 4 connections: 21 MB</title></circle>
+<circle cx="65.1" cy="234.3" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 8 connections: 21 MB</title></circle>
+<circle cx="66.3" cy="234.3" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 16 connections: 21 MB</title></circle>
+<circle cx="68.8" cy="232.9" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 32 connections: 22 MB</title></circle>
+<circle cx="73.8" cy="231.6" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 64 connections: 23 MB</title></circle>
+<circle cx="83.9" cy="228.1" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 128 connections: 26 MB</title></circle>
+<circle cx="103.9" cy="222.0" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 256 connections: 32 MB</title></circle>
+<circle cx="123.9" cy="217.0" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 384 connections: 38 MB</title></circle>
+<circle cx="143.9" cy="212.7" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 512 connections: 44 MB</title></circle>
+<circle cx="163.9" cy="208.9" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 640 connections: 50 MB</title></circle>
+<circle cx="183.9" cy="205.6" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 768 connections: 56 MB</title></circle>
+<circle cx="203.9" cy="202.6" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 896 connections: 62 MB</title></circle>
+<circle cx="223.9" cy="200.8" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1024 connections: 66 MB</title></circle>
+<circle cx="263.9" cy="200.4" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1280 connections: 67 MB</title></circle>
+<circle cx="304.0" cy="200.4" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1536 connections: 67 MB</title></circle>
+<circle cx="344.0" cy="200.4" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1792 connections: 67 MB</title></circle>
+<circle cx="384.0" cy="200.4" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 2048 connections: 67 MB</title></circle>
+<polyline points="64.0,196.3 64.5,182.1 65.1,166.6 66.3,160.3 68.8,155.8 73.8,148.8 83.9,148.7 103.9,149.9 123.9,185.4 143.9,137.8 163.9,168.4 183.9,163.4 203.9,153.1 223.9,144.9 263.9,148.8 304.0,145.8 344.0,146.1 384.0,142.4" fill="none" stroke="rgb(var(--ch-prompt))" stroke-width="2.5"/>
+<circle cx="64.0" cy="196.3" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1 connections: 77 MB</title></circle>
+<circle cx="64.5" cy="182.1" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 4 connections: 125 MB</title></circle>
+<circle cx="65.1" cy="166.6" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 8 connections: 213 MB</title></circle>
+<circle cx="66.3" cy="160.3" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 16 connections: 264 MB</title></circle>
+<circle cx="68.8" cy="155.8" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 32 connections: 308 MB</title></circle>
+<circle cx="73.8" cy="148.8" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 64 connections: 391 MB</title></circle>
+<circle cx="83.9" cy="148.7" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 128 connections: 392 MB</title></circle>
+<circle cx="103.9" cy="149.9" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 256 connections: 377 MB</title></circle>
+<circle cx="123.9" cy="185.4" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 384 connections: 112 MB</title></circle>
+<circle cx="143.9" cy="137.8" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 512 connections: 569 MB</title></circle>
+<circle cx="163.9" cy="168.4" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 640 connections: 200 MB</title></circle>
+<circle cx="183.9" cy="163.4" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 768 connections: 237 MB</title></circle>
+<circle cx="203.9" cy="153.1" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 896 connections: 337 MB</title></circle>
+<circle cx="223.9" cy="144.9" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1024 connections: 447 MB</title></circle>
+<circle cx="263.9" cy="148.8" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1280 connections: 391 MB</title></circle>
+<circle cx="304.0" cy="145.8" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1536 connections: 433 MB</title></circle>
+<circle cx="344.0" cy="146.1" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1792 connections: 428 MB</title></circle>
+<circle cx="384.0" cy="142.4" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 2048 connections: 487 MB</title></circle>
+<polyline points="64.0,154.4 64.5,153.4 65.1,152.2 66.3,150.6 68.8,149.2 73.8,147.5 83.9,137.1 103.9,127.3 123.9,133.9 143.9,119.7 163.9,125.0 183.9,117.7 203.9,106.4 223.9,105.8 263.9,103.1 304.0,101.8 344.0,99.3 384.0,105.9" fill="none" stroke="#ff3c32" stroke-width="2.5"/>
+<circle cx="64.0" cy="154.4" r="4" fill="#ff3c32"><title>Remix (Node), 1 connections: 323 MB</title></circle>
+<circle cx="64.5" cy="153.4" r="4" fill="#ff3c32"><title>Remix (Node), 4 connections: 334 MB</title></circle>
+<circle cx="65.1" cy="152.2" r="4" fill="#ff3c32"><title>Remix (Node), 8 connections: 348 MB</title></circle>
+<circle cx="66.3" cy="150.6" r="4" fill="#ff3c32"><title>Remix (Node), 16 connections: 368 MB</title></circle>
+<circle cx="68.8" cy="149.2" r="4" fill="#ff3c32"><title>Remix (Node), 32 connections: 386 MB</title></circle>
+<circle cx="73.8" cy="147.5" r="4" fill="#ff3c32"><title>Remix (Node), 64 connections: 408 MB</title></circle>
+<circle cx="83.9" cy="137.1" r="4" fill="#ff3c32"><title>Remix (Node), 128 connections: 584 MB</title></circle>
+<circle cx="103.9" cy="127.3" r="4" fill="#ff3c32"><title>Remix (Node), 256 connections: 816 MB</title></circle>
+<circle cx="123.9" cy="133.9" r="4" fill="#ff3c32"><title>Remix (Node), 384 connections: 650 MB</title></circle>
+<circle cx="143.9" cy="119.7" r="4" fill="#ff3c32"><title>Remix (Node), 512 connections: 1,058 MB</title></circle>
+<circle cx="163.9" cy="125.0" r="4" fill="#ff3c32"><title>Remix (Node), 640 connections: 883 MB</title></circle>
+<circle cx="183.9" cy="117.7" r="4" fill="#ff3c32"><title>Remix (Node), 768 connections: 1,131 MB</title></circle>
+<circle cx="203.9" cy="106.4" r="4" fill="#ff3c32"><title>Remix (Node), 896 connections: 1,665 MB</title></circle>
+<circle cx="223.9" cy="105.8" r="4" fill="#ff3c32"><title>Remix (Node), 1024 connections: 1,699 MB</title></circle>
+<circle cx="263.9" cy="103.1" r="4" fill="#ff3c32"><title>Remix (Node), 1280 connections: 1,867 MB</title></circle>
+<circle cx="304.0" cy="101.8" r="4" fill="#ff3c32"><title>Remix (Node), 1536 connections: 1,947 MB</title></circle>
+<circle cx="344.0" cy="99.3" r="4" fill="#ff3c32"><title>Remix (Node), 1792 connections: 2,122 MB</title></circle>
+<circle cx="384.0" cy="105.9" r="4" fill="#ff3c32"><title>Remix (Node), 2048 connections: 1,698 MB</title></circle>
+<line x1="34" x2="46" y1="314.0" y2="314.0" stroke="rgb(var(--ch-edge))" stroke-width="3"/>
+<text x="50" y="318.0" class="chart-label" fill="var(--color-text-strong)">Datastar (Go) 67</text>
+<line x1="34" x2="46" y1="334.0" y2="334.0" stroke="rgb(var(--ch-prompt))" stroke-width="3"/>
+<text x="50" y="338.0" class="chart-label" fill="var(--color-text-strong)">Datastar (Bun) 487</text>
+<line x1="34" x2="46" y1="354.0" y2="354.0" stroke="#ff3c32" stroke-width="3"/>
+<text x="50" y="358.0" class="chart-label" fill="var(--color-text-strong)">Remix (Node) 1,698</text>
+</svg>
+
+<svg class="chart scale-linear chart-narrow" viewBox="0 0 400 370" role="img" aria-labelledby="memory-lin-n-t">
+<title id="memory-lin-n-t">Peak memory of the app (MB)</title>
+<text x="64" y="18" class="chart-title">Peak memory of the app (MB)</text>
+<line x1="64" x2="384" y1="256.0" y2="256.0" class="chart-grid"/>
+<text x="56" y="260.0" class="chart-axis" text-anchor="end">0</text>
+<line x1="64" x2="384" y1="215.6" y2="215.6" class="chart-grid"/>
+<text x="56" y="219.6" class="chart-axis" text-anchor="end">500</text>
+<line x1="64" x2="384" y1="175.2" y2="175.2" class="chart-grid"/>
+<text x="56" y="179.2" class="chart-axis" text-anchor="end">1,000</text>
+<line x1="64" x2="384" y1="134.8" y2="134.8" class="chart-grid"/>
+<text x="56" y="138.8" class="chart-axis" text-anchor="end">1,500</text>
+<line x1="64" x2="384" y1="94.4" y2="94.4" class="chart-grid"/>
+<text x="56" y="98.4" class="chart-axis" text-anchor="end">2,000</text>
+<line x1="64" x2="384" y1="54.0" y2="54.0" class="chart-grid"/>
+<text x="56" y="58.0" class="chart-axis" text-anchor="end">2,500</text>
+<text x="142.0" y="276" class="chart-axis" text-anchor="middle">500</text>
+<text x="220.2" y="276" class="chart-axis" text-anchor="middle">1,000</text>
+<text x="298.3" y="276" class="chart-axis" text-anchor="middle">1,500</text>
+<text x="376.5" y="276" class="chart-axis" text-anchor="middle">2,000</text>
+<text x="224.0" y="294" class="chart-axis" text-anchor="middle">connections per app</text>
+<polyline points="64.0,250.4 64.5,254.3 65.1,254.3 66.3,254.3 68.8,254.2 73.8,254.1 83.9,253.9 103.9,253.4 123.9,252.9 143.9,252.4 163.9,252.0 183.9,251.5 203.9,251.0 223.9,250.7 263.9,250.6 304.0,250.6 344.0,250.6 384.0,250.6" fill="none" stroke="rgb(var(--ch-edge))" stroke-width="2.5"/>
+<circle cx="64.0" cy="250.4" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1 connections: 69 MB</title></circle>
+<circle cx="64.5" cy="254.3" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 4 connections: 21 MB</title></circle>
+<circle cx="65.1" cy="254.3" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 8 connections: 21 MB</title></circle>
+<circle cx="66.3" cy="254.3" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 16 connections: 21 MB</title></circle>
+<circle cx="68.8" cy="254.2" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 32 connections: 22 MB</title></circle>
+<circle cx="73.8" cy="254.1" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 64 connections: 23 MB</title></circle>
+<circle cx="83.9" cy="253.9" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 128 connections: 26 MB</title></circle>
+<circle cx="103.9" cy="253.4" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 256 connections: 32 MB</title></circle>
+<circle cx="123.9" cy="252.9" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 384 connections: 38 MB</title></circle>
+<circle cx="143.9" cy="252.4" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 512 connections: 44 MB</title></circle>
+<circle cx="163.9" cy="252.0" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 640 connections: 50 MB</title></circle>
+<circle cx="183.9" cy="251.5" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 768 connections: 56 MB</title></circle>
+<circle cx="203.9" cy="251.0" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 896 connections: 62 MB</title></circle>
+<circle cx="223.9" cy="250.7" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1024 connections: 66 MB</title></circle>
+<circle cx="263.9" cy="250.6" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1280 connections: 67 MB</title></circle>
+<circle cx="304.0" cy="250.6" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1536 connections: 67 MB</title></circle>
+<circle cx="344.0" cy="250.6" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 1792 connections: 67 MB</title></circle>
+<circle cx="384.0" cy="250.6" r="4" fill="rgb(var(--ch-edge))"><title>Datastar (Go), 2048 connections: 67 MB</title></circle>
+<polyline points="64.0,249.8 64.5,245.9 65.1,238.8 66.3,234.7 68.8,231.1 73.8,224.4 83.9,224.3 103.9,225.5 123.9,247.0 143.9,210.0 163.9,239.8 183.9,236.9 203.9,228.8 223.9,219.9 263.9,224.4 304.0,221.0 344.0,221.4 384.0,216.7" fill="none" stroke="rgb(var(--ch-prompt))" stroke-width="2.5"/>
+<circle cx="64.0" cy="249.8" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1 connections: 77 MB</title></circle>
+<circle cx="64.5" cy="245.9" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 4 connections: 125 MB</title></circle>
+<circle cx="65.1" cy="238.8" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 8 connections: 213 MB</title></circle>
+<circle cx="66.3" cy="234.7" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 16 connections: 264 MB</title></circle>
+<circle cx="68.8" cy="231.1" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 32 connections: 308 MB</title></circle>
+<circle cx="73.8" cy="224.4" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 64 connections: 391 MB</title></circle>
+<circle cx="83.9" cy="224.3" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 128 connections: 392 MB</title></circle>
+<circle cx="103.9" cy="225.5" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 256 connections: 377 MB</title></circle>
+<circle cx="123.9" cy="247.0" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 384 connections: 112 MB</title></circle>
+<circle cx="143.9" cy="210.0" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 512 connections: 569 MB</title></circle>
+<circle cx="163.9" cy="239.8" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 640 connections: 200 MB</title></circle>
+<circle cx="183.9" cy="236.9" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 768 connections: 237 MB</title></circle>
+<circle cx="203.9" cy="228.8" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 896 connections: 337 MB</title></circle>
+<circle cx="223.9" cy="219.9" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1024 connections: 447 MB</title></circle>
+<circle cx="263.9" cy="224.4" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1280 connections: 391 MB</title></circle>
+<circle cx="304.0" cy="221.0" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1536 connections: 433 MB</title></circle>
+<circle cx="344.0" cy="221.4" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 1792 connections: 428 MB</title></circle>
+<circle cx="384.0" cy="216.7" r="4" fill="rgb(var(--ch-prompt))"><title>Datastar (Bun), 2048 connections: 487 MB</title></circle>
+<polyline points="64.0,229.9 64.5,229.0 65.1,227.9 66.3,226.3 68.8,224.8 73.8,223.0 83.9,208.8 103.9,190.1 123.9,203.5 143.9,170.5 163.9,184.7 183.9,164.6 203.9,121.5 223.9,118.7 263.9,105.1 304.0,98.7 344.0,84.5 384.0,118.8" fill="none" stroke="#ff3c32" stroke-width="2.5"/>
+<circle cx="64.0" cy="229.9" r="4" fill="#ff3c32"><title>Remix (Node), 1 connections: 323 MB</title></circle>
+<circle cx="64.5" cy="229.0" r="4" fill="#ff3c32"><title>Remix (Node), 4 connections: 334 MB</title></circle>
+<circle cx="65.1" cy="227.9" r="4" fill="#ff3c32"><title>Remix (Node), 8 connections: 348 MB</title></circle>
+<circle cx="66.3" cy="226.3" r="4" fill="#ff3c32"><title>Remix (Node), 16 connections: 368 MB</title></circle>
+<circle cx="68.8" cy="224.8" r="4" fill="#ff3c32"><title>Remix (Node), 32 connections: 386 MB</title></circle>
+<circle cx="73.8" cy="223.0" r="4" fill="#ff3c32"><title>Remix (Node), 64 connections: 408 MB</title></circle>
+<circle cx="83.9" cy="208.8" r="4" fill="#ff3c32"><title>Remix (Node), 128 connections: 584 MB</title></circle>
+<circle cx="103.9" cy="190.1" r="4" fill="#ff3c32"><title>Remix (Node), 256 connections: 816 MB</title></circle>
+<circle cx="123.9" cy="203.5" r="4" fill="#ff3c32"><title>Remix (Node), 384 connections: 650 MB</title></circle>
+<circle cx="143.9" cy="170.5" r="4" fill="#ff3c32"><title>Remix (Node), 512 connections: 1,058 MB</title></circle>
+<circle cx="163.9" cy="184.7" r="4" fill="#ff3c32"><title>Remix (Node), 640 connections: 883 MB</title></circle>
+<circle cx="183.9" cy="164.6" r="4" fill="#ff3c32"><title>Remix (Node), 768 connections: 1,131 MB</title></circle>
+<circle cx="203.9" cy="121.5" r="4" fill="#ff3c32"><title>Remix (Node), 896 connections: 1,665 MB</title></circle>
+<circle cx="223.9" cy="118.7" r="4" fill="#ff3c32"><title>Remix (Node), 1024 connections: 1,699 MB</title></circle>
+<circle cx="263.9" cy="105.1" r="4" fill="#ff3c32"><title>Remix (Node), 1280 connections: 1,867 MB</title></circle>
+<circle cx="304.0" cy="98.7" r="4" fill="#ff3c32"><title>Remix (Node), 1536 connections: 1,947 MB</title></circle>
+<circle cx="344.0" cy="84.5" r="4" fill="#ff3c32"><title>Remix (Node), 1792 connections: 2,122 MB</title></circle>
+<circle cx="384.0" cy="118.8" r="4" fill="#ff3c32"><title>Remix (Node), 2048 connections: 1,698 MB</title></circle>
+<line x1="34" x2="46" y1="314.0" y2="314.0" stroke="rgb(var(--ch-edge))" stroke-width="3"/>
+<text x="50" y="318.0" class="chart-label" fill="var(--color-text-strong)">Datastar (Go) 67</text>
+<line x1="34" x2="46" y1="334.0" y2="334.0" stroke="rgb(var(--ch-prompt))" stroke-width="3"/>
+<text x="50" y="338.0" class="chart-label" fill="var(--color-text-strong)">Datastar (Bun) 487</text>
+<line x1="34" x2="46" y1="354.0" y2="354.0" stroke="#ff3c32" stroke-width="3"/>
+<text x="50" y="358.0" class="chart-label" fill="var(--color-text-strong)">Remix (Node) 1,698</text>
+</svg>
