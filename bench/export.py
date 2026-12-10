@@ -4,7 +4,7 @@
 Copies only the fields report.py and a reader need, file by file, into the same layout, so
 `python3 bench/report.py <out>` gives the same report as on the raw run. Everything else (store and
 setup logs, raw probes, process ids and command lines, container ids, host names, kernel strings,
-the aborted and pilot runs, VM logs) is left out. Fails when a written file matches a denied pattern.
+the aborted and pilot runs, VM logs, browser stack traces) is left out. Fails when a written file matches a denied pattern.
 
     python3 bench/export.py results/timing-<date> <out> [--rev <harness revision>] [--deny <regex>]...
 
@@ -18,7 +18,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-LEVEL_DIRS = ("matrix", "fullramp")
+LEVEL_DIRS = ("matrix", "fullramp", "cwv")
 SERVER_KEYS = ["conns", "seconds", "rps", "error_pct", "p50_ms", "p95_ms", "p99_ms", "cpu_cores",
                "store_cgroup_cores", "rss_peak_mb", "store", "workers", "app_vcpus", "page_cache", "cache",
                "as_shipped", "app_busy_cores", "app_busy_per_vcpu", "app_steal_pct", "load_busy_cores",
@@ -42,6 +42,14 @@ LSCPU_FIELDS = {"Architecture:", "CPU(s):", "Vendor ID:", "Model name:", "Thread
                 "L1d cache:", "L1i cache:", "L2 cache:", "L3 cache:"}
 DOCKER_INFO_KEYS = ["server_version", "os", "ncpu", "mem_total", "cgroup_driver", "cgroup_version", "runtime"]
 LEVEL_FILE = re.compile(r"^(server|oha)-c\d+\.json$")
+CWV_LEVEL_KEYS = ["tier", "variant", "store", "workers", "level", "page_cache", "cache", "as_shipped", "app_cpus",
+                  "cwv_cpus", "load_cpus", "runs", "cwv_args", "status", "bench_exit", "report", "error",
+                  "reason", "started", "ended", "oha_rps", "oha_exit", "flags"]
+# Lines of a bench.ts report that cwv_summary.py reads: headings, table rows, and the first error line
+# (cwv_summary.ERROR); stack traces, log chatter and URLs are left out.
+CWV_LINE = re.compile(r"^(#|\||\s*$)")
+CWV_ERROR = re.compile(r"^[A-Za-z]+\.[A-Za-z]+: |Error: ")
+WATCHDOG = "stopped-by-watchdog.tsv"
 
 # Denied in any written file: host and VM names, home directories, private addresses, credentials.
 DENY = [
@@ -114,6 +122,46 @@ def export_levels(src, out):
     return n
 
 
+def cwv_report(text):
+    lines, error = [], False
+    for line in text.splitlines():
+        if CWV_LINE.match(line):
+            lines.append(line)
+        elif CWV_ERROR.search(line) and not error and "/" not in line.split(": ", 1)[0]:
+            lines.append(line)
+            error = True
+    return "\n".join(lines) + "\n"
+
+
+def export_cwv(src, out):
+    """<tier>/<variant>/{cwv-c*.md, oha-c*.json, levels.jsonl, identity.json} and the watchdog list."""
+    n = 0
+    for f in sorted(src.glob("*/*/*")):
+        rel = f.relative_to(src)
+        if f.name.startswith("cwv-c") and f.suffix == ".md":
+            write(out / rel, cwv_report(f.read_text()))
+        elif f.name.startswith("oha-c") and f.suffix == ".json":
+            write(out / rel, pick(json.loads(f.read_text()), OHA_KEYS))
+        elif f.name == "identity.json":
+            write(out / rel, identity(json.loads(f.read_text())))
+        elif f.name == "levels.jsonl":
+            lines = [json.dumps(pick(json.loads(line), CWV_LEVEL_KEYS))
+                     for line in f.read_text().splitlines() if line.strip()]
+            write(out / rel, "\n".join(lines) + "\n")
+        else:
+            continue
+        n += 1
+    if (src / WATCHDOG).exists():
+        # tier, variant, level, killed_at, seconds_after_level_start: no host data. The header says what
+        # report.py reads from it: the first stop (beyond 15 minutes) was by hand, before the watchdog.
+        rows = [line for line in (src / WATCHDOG).read_text().splitlines() if line and not line.startswith("#")]
+        write(out / WATCHDOG, "\n".join([
+            "# browser levels whose bench.ts was ended, from the run log: by the 12-minute watchdog, or, when",
+            "# seconds_after_level_start exceeds 900, by hand before the watchdog existed",
+            "# tier\tvariant\tlevel\tkilled_at\tseconds_after_level_start"] + rows) + "\n")
+    return n
+
+
 def scan(root, extra=()):
     deny = DENY + [(re.compile(p), "denied by --deny") for p in extra]
     """["<path relative to root>:<line>: <rule>"]; never the matched text, so a hit cannot leak into logs."""
@@ -148,8 +196,8 @@ def main(argv):
     try:
         for name in a.only.split(","):
             if (src / name).is_dir():
-                n = export_levels(src / name, tmp / name)
-                print(f"export: {name}: {n} level and identity files")
+                n = (export_cwv if name == "cwv" else export_levels)(src / name, tmp / name)
+                print(f"export: {name}: {n} files")
         if (src / "matrix" / "meta.json").exists():
             write(tmp / "matrix" / "meta.json", meta(json.loads((src / "matrix" / "meta.json").read_text()), a.rev))
         problems = scan(tmp, a.deny)

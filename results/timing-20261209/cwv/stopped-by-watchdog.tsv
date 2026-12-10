@@ -1,0 +1,9 @@
+# browser levels whose bench.ts was ended, from the run log: by the 12-minute watchdog, or, when
+# seconds_after_level_start exceeds 900, by hand before the watchdog existed
+# tier	variant	level	killed_at	seconds_after_level_start
+1vcpu	remix-bun	1024	2026-12-09T22:31:58Z	754
+1vcpu	remix	256	2026-12-09T22:01:57Z	744
+1vcpu	tuned-node	1024	2026-12-09T21:40:56Z	2313
+2vcpu	remix-bun-w2	1024	2026-12-10T01:14:32Z	756
+2vcpu	remix-bun	1024	2026-12-10T00:02:00Z	753
+2vcpu	tuned-node	1024	2026-12-09T23:17:29Z	755

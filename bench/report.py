@@ -468,9 +468,27 @@ def browser(run):
             out.append(num(fn(v), 0) if v else "—")
         return " / ".join(out)
 
+    # Levels whose bench.ts was ended: cwv/stopped-by-watchdog.tsv, written from the run log (tier, variant,
+    # level, killed_at, seconds after the level started). The 12-minute watchdog ends a level 12-13 minutes
+    # in; a level ended later than 15 minutes was ended by hand, before the watchdog existed. Their status
+    # says so instead of the browser error the kill caused.
+    stopped = {}
+    wd = base / "stopped-by-watchdog.tsv"
+    if wd.exists():
+        for line in wd.read_text().splitlines():
+            if line and not line.startswith("#"):
+                tier, variant, level, _, seconds = line.split("\t")[:5]
+                minutes = int(seconds) / 60
+                stopped[(tier, variant, int(level))] = (
+                    ("stopped (manual)", f"bench.ts had run {minutes:.1f} minutes and was ended by hand")
+                    if minutes > 15 else
+                    ("stopped (watchdog)", f"bench.ts had not finished after 12 minutes; ended at {minutes:.1f} minutes"))
     table_rows, first_failed = [], {}
     for r in rows:
         cid = f"{r['tier']}/{r['variant']}"
+        if (r["tier"], r["variant"], r["level"]) in stopped:
+            status, detail = stopped[(r["tier"], r["variant"], r["level"])]
+            r = dict(r, status=status, detail=detail)
         if r["status"] != "ok":
             first_failed.setdefault(cid, (r["level"], r["status"], r["detail"]))
         v = r["values"]
@@ -547,6 +565,18 @@ def caveats(run):
         "here says which physical cores or SMT threads they ran on.",
         "- **Pairing.** Repetitions are paired by number; both runs of a pair belong to the same pass over the "
         "configurations but not to the same minute.",
+        "- **Open-file limit (observed here).** Every store and oha container ran with nofile 65536 (recorded per "
+        "process in identity.json). A first attempt ran with Docker's default soft limit of 1024: oha then failed "
+        "with \"Too many open files\" above about 983 connections. Those runs were discarded and are not in "
+        "this report; nor are the pilot runs or a full ramp cut off by the end of the run.",
+        "- **Observed here vs. the letter's machine.** Everything above was measured on our VM. Whether the "
+        "letter's runs hit the same 1024 open-file default, or the same steal, cannot be told from its "
+        "published files; any statement about that is inference, not measurement.",
+        "- **Stopped browser levels.** Section 4 tells apart: \"stopped (watchdog)\", a level that had not "
+        "finished after 12 minutes and was ended by the watchdog; \"stopped (manual)\", a level ended by hand "
+        "before the watchdog existed (cwv/stopped-by-watchdog.tsv gives the minutes); \"failed\", bench.ts's "
+        "own error, such as its 30 s page timeout; and \"not_run\", the higher levels of a store after a "
+        "level that did not complete, as in the letter.",
         ""]
     return lines
 

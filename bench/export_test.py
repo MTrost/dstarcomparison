@@ -81,6 +81,15 @@ class Export(unittest.TestCase):
             self.assertEqual([f.name for f in out.iterdir()], ["previous"])
             self.assertEqual([d.name for d in out.parent.iterdir()], ["timing"])
 
+    def test_cwv_report_keeps_tables_and_first_error_only(self):
+        home = "/" + "home" + "/someone"
+        raw = "\n".join(["Comparing:", "  - Datastar: http://127.0.0.1:8080", "## Desktop Cold Cache", "",
+                         "| Route | A |", "| Home | 9ms |", "page.goto: Timeout 30000ms exceeded.",
+                         f"    at measureLoad ({home}/bench.ts:1:2)", "  name: 'TimeoutError'",
+                         "page.goto: second error"])
+        self.assertEqual(export.cwv_report(raw), "## Desktop Cold Cache\n\n| Route | A |\n| Home | 9ms |\n"
+                                                "page.goto: Timeout 30000ms exceeded.\n")
+
     def test_scan(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp) / "x.json"

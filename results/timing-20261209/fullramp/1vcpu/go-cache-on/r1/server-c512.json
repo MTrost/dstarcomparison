@@ -1,0 +1,37 @@
+{
+ "conns": 512,
+ "seconds": 15.01,
+ "rps": 30280,
+ "error_pct": 0,
+ "p50_ms": 16.6,
+ "p95_ms": 24.16,
+ "p99_ms": 30.71,
+ "cpu_cores": 0.979,
+ "store_cgroup_cores": 0.977,
+ "rss_peak_mb": 45,
+ "store": "go",
+ "workers": 1,
+ "app_vcpus": 1,
+ "page_cache": "1",
+ "cache": "on",
+ "as_shipped": true,
+ "app_busy_cores": 0.979,
+ "app_busy_per_vcpu": [
+  0.979
+ ],
+ "app_steal_pct": 0.39,
+ "load_busy_cores": 0.806,
+ "load_busy_pct": 20.1,
+ "load_steal_pct": 0.32,
+ "load_cgroup_cores": 0.826,
+ "store_procs": 1,
+ "store_threads": 3,
+ "procs_cpu": [
+  {
+   "role": "main",
+   "cpu_s": 15.02
+  }
+ ],
+ "oha_exit": 0,
+ "flags": []
+}

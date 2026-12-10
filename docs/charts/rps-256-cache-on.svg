@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 730" width="420" height="730" role="img" aria-labelledby="rps-256-cache-on-t rps-256-cache-on-d" font-family="'Exo 2', system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="rps-256-cache-on-t">Requests per second at 256 connections, page cache on</title>
+<desc id="rps-256-cache-on-d">Bar chart: successful requests per second at 256 connections, one app process, rendered-page cache on; higher is better. Bun, 1 vCPU: Datastar 9,721, Remix 10,635; Bun, 2 vCPUs: Datastar 11,182, Remix 10,690; Node, 1 vCPU: Datastar 4,354, Remix 4,831; Node, 2 vCPUs: Datastar 4,549, Remix 6,098; Go, 1 vCPU: Datastar 32,434; Go, 2 vCPUs: Datastar 63,484. Remix has no Go version. Median of all 5 repetitions of the 2026-12-09 timed run; oha, 256 connections, 15 s per level after a warmup; successful (2xx) responses per second, 0 % errors. One app process pinned to 1 or 2 vCPUs of an 8-vCPU AMD EPYC 9554P VM. Some repetitions saw &gt;2 % CPU steal and are kept. Remix has no Go version.</desc>
+<rect width="420" height="730" fill="#06142a"/>
+<text x="16.0" y="26.0" font-size="17" fill="#f2f8ff" text-anchor="start" font-weight="700">Requests/s at 256 connections</text>
+<text x="16.0" y="46.0" font-size="12" fill="#7d97b8" text-anchor="start">Rendered-page cache ON · one app process · higher is better</text>
+<text x="16.0" y="78.0" font-size="14" fill="#f2f8ff" text-anchor="start" font-weight="600">Bun and Node</text>
+<text x="16.0" y="95.0" font-size="12" fill="#7d97b8" text-anchor="start">Scale 0–12,000</text>
+<line x1="92.0" x2="92.0" y1="125.0" y2="171.0" stroke="#7d97b8" stroke-width="1"/>
+<line x1="157.0" x2="157.0" y1="125.0" y2="171.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="222.0" x2="222.0" y1="125.0" y2="171.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="287.0" x2="287.0" y1="125.0" y2="171.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="352.0" x2="352.0" y1="125.0" y2="171.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="92.0" x2="92.0" y1="201.0" y2="247.0" stroke="#7d97b8" stroke-width="1"/>
+<line x1="157.0" x2="157.0" y1="201.0" y2="247.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="222.0" x2="222.0" y1="201.0" y2="247.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="287.0" x2="287.0" y1="201.0" y2="247.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="352.0" x2="352.0" y1="201.0" y2="247.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="92.0" x2="92.0" y1="277.0" y2="323.0" stroke="#7d97b8" stroke-width="1"/>
+<line x1="157.0" x2="157.0" y1="277.0" y2="323.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="222.0" x2="222.0" y1="277.0" y2="323.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="287.0" x2="287.0" y1="277.0" y2="323.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="352.0" x2="352.0" y1="277.0" y2="323.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="92.0" x2="92.0" y1="353.0" y2="399.0" stroke="#7d97b8" stroke-width="1"/>
+<line x1="157.0" x2="157.0" y1="353.0" y2="399.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="222.0" x2="222.0" y1="353.0" y2="399.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="287.0" x2="287.0" y1="353.0" y2="399.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="352.0" x2="352.0" y1="353.0" y2="399.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<text x="92.0" y="416.0" font-size="11" fill="#7d97b8" text-anchor="middle">0</text>
+<text x="157.0" y="416.0" font-size="11" fill="#7d97b8" text-anchor="middle">3,000</text>
+<text x="222.0" y="416.0" font-size="11" fill="#7d97b8" text-anchor="middle">6,000</text>
+<text x="287.0" y="416.0" font-size="11" fill="#7d97b8" text-anchor="middle">9,000</text>
+<text x="352.0" y="416.0" font-size="11" fill="#7d97b8" text-anchor="middle">12,000</text>
+<text x="16.0" y="121.0" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">Bun · 1 vCPU</text>
+<text x="84.0" y="141.5" font-size="13" fill="#c9ddf2" text-anchor="end">Datastar</text>
+<rect x="92" y="128.0" width="210.6" height="18" fill="#5cc8ff"><title>Bun · 1 vCPU, Datastar: 9,721 req/s</title></rect>
+<text x="307.6" y="141.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">9,721</text>
+<text x="84.0" y="163.5" font-size="13" fill="#c9ddf2" text-anchor="end">Remix</text>
+<rect x="92" y="150.0" width="230.4" height="18" fill="#ff3c32"><title>Bun · 1 vCPU, Remix: 10,635 req/s</title></rect>
+<text x="327.4" y="163.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">10,635</text>
+<text x="16.0" y="197.0" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">Bun · 2 vCPUs</text>
+<text x="84.0" y="217.5" font-size="13" fill="#c9ddf2" text-anchor="end">Datastar</text>
+<rect x="92" y="204.0" width="242.3" height="18" fill="#5cc8ff"><title>Bun · 2 vCPUs, Datastar: 11,182 req/s</title></rect>
+<text x="339.3" y="217.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">11,182</text>
+<text x="84.0" y="239.5" font-size="13" fill="#c9ddf2" text-anchor="end">Remix</text>
+<rect x="92" y="226.0" width="231.6" height="18" fill="#ff3c32"><title>Bun · 2 vCPUs, Remix: 10,690 req/s</title></rect>
+<text x="328.6" y="239.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">10,690</text>
+<text x="16.0" y="273.0" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">Node · 1 vCPU</text>
+<text x="84.0" y="293.5" font-size="13" fill="#c9ddf2" text-anchor="end">Datastar</text>
+<rect x="92" y="280.0" width="94.3" height="18" fill="#5cc8ff"><title>Node · 1 vCPU, Datastar: 4,354 req/s</title></rect>
+<text x="191.3" y="293.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">4,354</text>
+<text x="84.0" y="315.5" font-size="13" fill="#c9ddf2" text-anchor="end">Remix</text>
+<rect x="92" y="302.0" width="104.7" height="18" fill="#ff3c32"><title>Node · 1 vCPU, Remix: 4,831 req/s</title></rect>
+<text x="201.7" y="315.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">4,831</text>
+<text x="16.0" y="349.0" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">Node · 2 vCPUs</text>
+<text x="84.0" y="369.5" font-size="13" fill="#c9ddf2" text-anchor="end">Datastar</text>
+<rect x="92" y="356.0" width="98.6" height="18" fill="#5cc8ff"><title>Node · 2 vCPUs, Datastar: 4,549 req/s</title></rect>
+<text x="195.6" y="369.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">4,549</text>
+<text x="84.0" y="391.5" font-size="13" fill="#c9ddf2" text-anchor="end">Remix</text>
+<rect x="92" y="378.0" width="132.1" height="18" fill="#ff3c32"><title>Node · 2 vCPUs, Remix: 6,098 req/s</title></rect>
+<text x="229.1" y="391.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">6,098</text>
+<text x="16.0" y="446.0" font-size="14" fill="#f2f8ff" text-anchor="start" font-weight="600">Go (Datastar only)</text>
+<text x="16.0" y="463.0" font-size="12" fill="#7d97b8" text-anchor="start">Own scale 0–80,000, about 7× wider than above</text>
+<line x1="92.0" x2="92.0" y1="493.0" y2="517.0" stroke="#7d97b8" stroke-width="1"/>
+<line x1="157.0" x2="157.0" y1="493.0" y2="517.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="222.0" x2="222.0" y1="493.0" y2="517.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="287.0" x2="287.0" y1="493.0" y2="517.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="352.0" x2="352.0" y1="493.0" y2="517.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="92.0" x2="92.0" y1="547.0" y2="571.0" stroke="#7d97b8" stroke-width="1"/>
+<line x1="157.0" x2="157.0" y1="547.0" y2="571.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="222.0" x2="222.0" y1="547.0" y2="571.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="287.0" x2="287.0" y1="547.0" y2="571.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<line x1="352.0" x2="352.0" y1="547.0" y2="571.0" stroke="rgb(47 140 255 / 30%)" stroke-width="1"/>
+<text x="92.0" y="588.0" font-size="11" fill="#7d97b8" text-anchor="middle">0</text>
+<text x="157.0" y="588.0" font-size="11" fill="#7d97b8" text-anchor="middle">20,000</text>
+<text x="222.0" y="588.0" font-size="11" fill="#7d97b8" text-anchor="middle">40,000</text>
+<text x="287.0" y="588.0" font-size="11" fill="#7d97b8" text-anchor="middle">60,000</text>
+<text x="352.0" y="588.0" font-size="11" fill="#7d97b8" text-anchor="middle">80,000</text>
+<line x1="131.0" x2="131.0" y1="493.0" y2="572.0" stroke="#f2f8ff" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="136.0" y="489.0" font-size="11" fill="#7d97b8" text-anchor="start">12,000: end of the scale above</text>
+<text x="16.0" y="489.0" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">Go · 1 vCPU</text>
+<text x="84.0" y="509.5" font-size="13" fill="#c9ddf2" text-anchor="end">Datastar</text>
+<rect x="92" y="496.0" width="105.4" height="18" fill="#5cc8ff"><title>Go · 1 vCPU, Datastar: 32,434 req/s</title></rect>
+<text x="202.4" y="509.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">32,434</text>
+<text x="16.0" y="543.0" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">Go · 2 vCPUs</text>
+<text x="84.0" y="563.5" font-size="13" fill="#c9ddf2" text-anchor="end">Datastar</text>
+<rect x="92" y="550.0" width="206.3" height="18" fill="#5cc8ff"><title>Go · 2 vCPUs, Datastar: 63,484 req/s</title></rect>
+<text x="303.3" y="563.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">63,484</text>
+<text x="92.0" y="602.0" font-size="11" fill="#7d97b8" text-anchor="start">successful requests per second →</text>
+<line x1="16" x2="404" y1="622.0" y2="622.0" stroke="rgb(47 140 255 / 30%)"/>
+<text x="16.0" y="640.0" font-size="11" fill="#7d97b8" text-anchor="start">Median of all 5 repetitions of the 2026-12-09 timed run;</text>
+<text x="16.0" y="655.0" font-size="11" fill="#7d97b8" text-anchor="start">oha, 256 connections, 15 s per level after a warmup;</text>
+<text x="16.0" y="670.0" font-size="11" fill="#7d97b8" text-anchor="start">successful (2xx) responses per second, 0 % errors. One app</text>
+<text x="16.0" y="685.0" font-size="11" fill="#7d97b8" text-anchor="start">process pinned to 1 or 2 vCPUs of an 8-vCPU AMD EPYC 9554P</text>
+<text x="16.0" y="700.0" font-size="11" fill="#7d97b8" text-anchor="start">VM. Some repetitions saw &gt;2 % CPU steal and are kept. Remix</text>
+<text x="16.0" y="715.0" font-size="11" fill="#7d97b8" text-anchor="start">has no Go version.</text>
+</svg>

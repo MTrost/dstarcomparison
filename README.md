@@ -11,11 +11,13 @@ The Remix store is not copied: Nix fetches [remix-run/remix@`642b1b0`](https://g
 
 | Phase | State | Data |
 | --- | --- | --- |
-| Server matrix: 24 configurations × 5 repetitions = 120 runs | **complete**, 120/120 ok, none excluded | [`results/timing-20261209/`](results/timing-20261209/) |
-| Core Web Vitals in a browser under load | **pending** (running) | not published yet |
-| Full ramp, the letter's 18 load levels (1 repetition) | **pending** | not published yet |
+| Server matrix: 24 configurations × 5 repetitions = 120 runs | **complete**, 120/120 ok, none excluded | [`matrix/`](results/timing-20261209/matrix/) |
+| Core Web Vitals in a browser under load, stores as shipped | **complete**: 14 configurations × 4 load levels; 47 levels measured, 8 ended early, 1 not run | [`cwv/`](results/timing-20261209/cwv/) |
+| Full ramp, the letter's 18 load levels, 1 repetition | **22 of 24** configurations; `2vcpu/remix-w2` cut by the run's time limit, `2vcpu/remix-bun-w2` not started | [`fullramp/`](results/timing-20261209/fullramp/) |
 
-Everything below is from the server matrix only. Nothing here measures what a browser user sees.
+The full report, every number below included, is [`results/timing-20261209/report.md`](results/timing-20261209/report.md).
+The headline comparison is the server matrix; the browser and full-ramp phases add context, not a
+matched comparison (see their sections).
 
 ## The apps
 
@@ -39,6 +41,8 @@ Same runtime, same page cache, same vCPUs, all at 256 concurrent connections (oh
 five URLs of the catalog). Median of 5 repetitions (min–max). Ratio = Datastar / Remix, paired by
 repetition. rps ratio above 1: Datastar served more; p99 ratio below 1: Datastar's p99 was lower.
 † n = repetitions with > 2 % CPU steal (kept, marked).
+
+<img src="docs/charts/rps-256-cache-off.svg" width="49%" alt="Bar chart: successful requests per second at 256 connections, one app process, rendered-page cache off. Bun, 1 vCPU: Datastar 762, Remix 497; Bun, 2 vCPUs: Datastar 762, Remix 1,000; Node, 1 vCPU: Datastar 274, Remix 216; Node, 2 vCPUs: Datastar 597, Remix 456; Go, 1 vCPU: Datastar 857; Go, 2 vCPUs: Datastar 1,736."> <img src="docs/charts/rps-256-cache-on.svg" width="49%" alt="Bar chart: successful requests per second at 256 connections, one app process, rendered-page cache on. Bun, 1 vCPU: Datastar 9,721, Remix 10,635; Bun, 2 vCPUs: Datastar 11,182, Remix 10,690; Node, 1 vCPU: Datastar 4,354, Remix 4,831; Node, 2 vCPUs: Datastar 4,549, Remix 6,098; Go on its own scale: Datastar 32,434 on 1 vCPU, 63,484 on 2 vCPUs.">
 
 | Runtime | vCPUs | Cache | Datastar rps | Remix rps | rps ratio | Datastar p99 ms | Remix p99 ms | p99 ratio |
 |---|---|---|---|---|---|---|---|---|
@@ -82,6 +86,47 @@ page cache, so they are not a matched comparison. p99 latency, errors, memory, p
 paired effect (runtime, cache, 1 → 2 vCPUs, workers) are in the full
 [report](results/timing-20261209/report.md).
 
+## In a browser under load (stores as shipped)
+
+The Remix team's `bench.ts` (unchanged, Chrome, 5 runs per level) measured each store alone while oha
+held 0, 64, 256 or 1,024 connections on the same store. These runs use each store **as shipped**:
+Datastar and Go with their page cache on, Remix without one. So unlike the matrix above, a
+Datastar/Remix difference here includes the cache. Desktop LCP in ms, cold cache, median over the
+five routes:
+
+| config | idle | 64 | 256 | 1,024 |
+|---|---|---|---|---|
+| 1vcpu/go | 122 | 126 | 130 | 144 |
+| 1vcpu/tuned | 146 | 158 | 158 | 296 |
+| 1vcpu/tuned-node | 148 | 158 | 462 | stopped by hand after 38.5 min |
+| 1vcpu/remix | 160 | 338 | stopped by watchdog (12 min) | not run |
+| 1vcpu/remix-bun | 156 | 238 | 856 | stopped by watchdog (12 min) |
+| 2vcpu/go | 122 | 172 | 152 | 166 |
+| 2vcpu/tuned | 150 | 156 | 178 | 262 |
+| 2vcpu/tuned-node | 154 | 166 | 356 | stopped by watchdog (12 min) |
+| 2vcpu/remix | 158 | 264 | 798 | failed: 30 s page timeout |
+| 2vcpu/remix-bun | 174 | 186 | 430 | stopped by watchdog (12 min) |
+| 2vcpu/tuned-w2 | 144 | 156 | 162 | 194 |
+| 2vcpu/tuned-node-w2 | 150 | 152 | 198 | 608 |
+| 2vcpu/remix-w2 | 172 | 260 | 862 | failed: 30 s page timeout |
+| 2vcpu/remix-bun-w2 | 162 | 186 | 420 | stopped by watchdog (12 min) |
+
+How a level ended is kept apart: **stopped by watchdog**, `bench.ts` had not finished after 12
+minutes and was ended; **stopped by hand**, the first such level, ended after 38.5 minutes, before the
+watchdog existed; **failed**, `bench.ts`'s own error; **not run**, levels after one that did not
+complete, as in the letter. TTFB, mobile LCP, TBT, INP and CLS per level are in section 4 of the
+[report](results/timing-20261209/report.md); `cwv/stopped-by-watchdog.tsv` lists every ended level
+with its minutes.
+
+## Full ramp (one repetition)
+
+The letter's 18 levels, 1 to 2,048 connections, once per configuration: all 20 primary
+configurations plus the two-worker Datastar runs (section 5 of the
+[report](results/timing-20261209/report.md)). The Go and Bun apps and the two-worker runs recorded no
+errors at any level; the single-process Node apps (Datastar on Node, Remix on Node) recorded client
+timeouts and connection errors from 1,024 connections up (up to 18.9 % for Datastar on Node, cache off, 1 vCPU, at 1,792). With one
+repetition these curves show shape, not differences between apps.
+
 ## Validity
 
 - **Completeness:** 120 of 120 runs finished ok; every configuration has 5 repetitions, none left out.
@@ -103,7 +148,10 @@ paired effect (runtime, cache, 1 → 2 vCPUs, workers) are in the full
   here says which physical cores or SMT threads they were.
 - **Not shown:** an earlier attempt was aborted after 60 runs because oha's default open-file limit
   (1024) produced client-side errors at 1,024+ connections. The harness was fixed (`--ulimit
-  nofile=65536`) and the matrix was rerun from scratch; only the rerun is published.
+  nofile=65536`) and the matrix was rerun from scratch; only the rerun is published. Pilot runs and
+  the partial full ramp of `2vcpu/remix-w2` are not published either.
+- **Same harness throughout:** the matrix, browser and full-ramp phases ran the same code, recorded
+  as `harness_rev` in `matrix/meta.json`.
 
 ## Reproduce
 
@@ -117,6 +165,13 @@ MODE=local bench/pairs.sh
 # the matrix as run here: 5 repetitions, seed 20261209, app on vCPU 0 or 0,2, oha on 4-7, harness on 1,3
 taskset -c 1,3 env MODE=local LOAD_CPUS=4-7 REPS=5 SEED=20261209 APP_CPUS_1=0 APP_CPUS_2=0,2 \
   OUT=results/timing-<date>/matrix bench/matrix.sh
+# browser, per store and tier (as shipped): e.g. Go on 1 vCPU; WORKERS=2 for the two-worker runs
+taskset -c 1,3 env MODE=local LOAD_CPUS=4-7 STORE=go WORKERS=1 APP_CPUS=0 CWV_CPUS=1,3 CWV_DIR=$PWD \
+  OUT=results/timing-<date> bench/cwv.sh
+# full ramp, per store, page cache and tier: the letter's 18 levels, one repetition
+taskset -c 1,3 env MODE=local LOAD_CPUS=4-7 STORE=go PAGE_CACHE=1 APP_CPUS=0 REP=1 \
+  LOADS="1 4 8 16 32 64 128 256 384 512 640 768 896 1024 1280 1536 1792 2048" \
+  OUT=results/timing-<date>/fullramp bench/ramp.sh
 python3 bench/report.py results/timing-<date>
 ```
 
@@ -125,15 +180,19 @@ published data: `python3 bench/report.py results/timing-20261209 --out /tmp/repo
 
 ## The published data
 
-`results/timing-20261209/matrix/` keeps the harness's layout,
-`<tier>/<variant>/r<rep>/{server,oha}-c<conns>.json` and `identity.json`, plus `runs.jsonl`,
-`order.json`, `meta.json` and `vcpu-probe/`. It is an allowlisted projection made by
-`bench/export.py`: the fields `report.py` and a reader need (throughput, latency percentiles,
-errors, CPU and steal per vCPU, memory, process roles, flags, image digests, machine model, run
-order). Store logs, raw CPU probes, process IDs and command lines, container IDs, host names and
-kernel strings are left out. `report.py` gives the same report on the projection as on the raw run.
-The harness revision that produced it is recorded in `meta.json` (`harness_rev`); it is the code in
-this repository apart from `bench/report.py`, which only formats results, and `bench/export.py`.
+`results/timing-20261209/` keeps the harness's layout: `matrix/` and `fullramp/` with
+`<tier>/<variant>/r<rep>/{server,oha}-c<conns>.json` and `identity.json` (the matrix also
+`runs.jsonl`, `order.json`, `meta.json` and `vcpu-probe/`), and `cwv/<tier>/<variant>/` with
+`bench.ts`'s report per level (`cwv-c<conns>.md`), `levels.jsonl`, the oha results under load and
+`identity.json`. It is an allowlisted projection made by `bench/export.py`: the fields `report.py`
+and a reader need (throughput, latency percentiles, errors, CPU and steal per vCPU, memory, process
+roles, flags, image digests, machine model, run order, the browser tables and each failed level's
+first error line). Store logs, raw CPU probes, process IDs and command lines, container IDs, host
+names, kernel strings and browser stack traces are left out. `report.py` gives the same report on
+the projection as on the raw run. The harness revision is recorded in `matrix/meta.json`
+(`harness_rev`); it is the code in this repository apart from `bench/report.py` (formats results),
+`bench/export.py` and `bench/charts-256.py` (draws `docs/charts/` from the matrix and checks its
+numbers: `python3 bench/charts-256.py docs/charts results/timing-20261209`).
 
 Earlier result folders (`results/*-20261207`) are the letter's own, from upstream, unchanged.
 

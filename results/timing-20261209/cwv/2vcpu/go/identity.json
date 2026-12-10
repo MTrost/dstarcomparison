@@ -1,0 +1,64 @@
+{
+ "ok": true,
+ "problems": [],
+ "store": "go",
+ "workers": 1,
+ "rep": 1,
+ "page_cache": null,
+ "cache": "on",
+ "as_shipped": true,
+ "app_cpus": "0,2",
+ "app_vcpus": 2,
+ "load_cpus": "4-7",
+ "expected_runtime": "data-faster-go",
+ "runtime_processes": 1,
+ "process_count": 1,
+ "thread_count": 4,
+ "env": {
+  "NODE_ENV": "production",
+  "STORE": "go",
+  "GOMAXPROCS": "2"
+ },
+ "routes": {
+  "/": "200",
+  "/art-books-and-educational-materials": "200",
+  "/products/anatomy-and-figure-drawing": "200",
+  "/products/anatomy-and-figure-drawing/3d-anatomy-models": "200",
+  "/products/drawing-accessories/Zipper-Cases/canvas-zipper-tool-bag": "200"
+ },
+ "preflight": [
+  "ok   /: 549 x href=\"/products/",
+  "ok   /: 1 x href=\"/products/anatomy-and-figure-drawing\"",
+  "ok   /art-books-and-educational-materials: 1 x href=\"/products/anatomy-and-figure-drawing\"",
+  "ok   /products/anatomy-and-figure-drawing: 1 x href=\"/products/anatomy-and-figure-drawing/3d-anatomy-models\"",
+  "ok   /products/anatomy-and-figure-drawing/3d-anatomy-models: 24 x href=\"/products/anatomy-and-figure-drawing/3d-anatomy-models/",
+  "ok   /products/drawing-accessories/Zipper-Cases/canvas-zipper-tool-bag: 1 x <h1 id=\"main-heading\" tabindex=\"-1\">Canvas Zipper Tool Bag"
+ ],
+ "processes": [
+  {
+   "role": "app",
+   "runtime": ".data-faster-go-wrapped",
+   "threads": 4,
+   "cpus": "0,2"
+  }
+ ],
+ "helpers": [],
+ "nofile_soft": [
+  "65536"
+ ],
+ "container": {
+  "cpuset": "0,2",
+  "memory_bytes": 6442450944,
+  "network": "host",
+  "image_id": "sha256:0e699013e787d5526c780d3d30dd8f3f6a1174e487cc92f0a6c1f89f7bb65291"
+ },
+ "params": {
+  "mode": "local",
+  "image_id": "sha256:0e699013e787d5526c780d3d30dd8f3f6a1174e487cc92f0a6c1f89f7bb65291",
+  "oha_image": "ghcr.io/hatoo/oha:1.17.0@sha256:9e8cd7468794d692acda410de42738aa1d2fa0268a5c56d1d58581874ee2b0eb",
+  "helper_image": "alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f",
+  "store_net": "host",
+  "memory": "6g",
+  "extra_env": "GOMAXPROCS=2"
+ }
+}
