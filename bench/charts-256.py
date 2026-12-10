@@ -17,8 +17,8 @@ CONNS = 256
 RPS = {
     ("Bun", "Datastar", "tuned"): (762, 9721, 762, 11182),
     ("Bun", "Remix", "remix-bun"): (497, 10635, 1000, 10690),
-    ("Node", "Datastar", "tuned-node"): (274, 4354, 597, 4549),
-    ("Node", "Remix", "remix"): (216, 4831, 456, 6098),
+    ("Node.js", "Datastar", "tuned-node"): (274, 4354, 597, 4549),
+    ("Node.js", "Remix", "remix"): (216, 4831, 456, 6098),
     ("Go", "Datastar", "go"): (857, 32434, 1736, 63484),
 }
 COLUMNS = [("1vcpu", "off"), ("1vcpu", "on"), ("2vcpu", "off"), ("2vcpu", "on")]
@@ -153,8 +153,8 @@ OUT = Path(sys.argv[1])
 if len(sys.argv) > 2:
     verify(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
-chart("rps-256-cache-off", "off", [(groups("off", ["Bun", "Node", "Go"]), 2000, 500, None, None)])
+chart("rps-256-cache-off", "off", [(groups("off", ["Bun", "Node.js", "Go"]), 2000, 500, None, None)])
 chart("rps-256-cache-on", "on", [
-    (groups("on", ["Bun", "Node"]), 12000, 3000, ("Bun and Node", "Scale 0–12,000"), None),
+    (groups("on", ["Bun", "Node.js"]), 12000, 3000, ("Bun and Node.js", "Scale 0–12,000"), None),
     (groups("on", ["Go"]), 80000, 20000, ("Go (Datastar only)", "Own scale 0–80,000, about 7× wider than above"), (12000, "12,000: end of the scale above")),
 ])

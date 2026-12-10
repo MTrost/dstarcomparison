@@ -71,33 +71,39 @@ class SyntheticRun(unittest.TestCase):
 
     def test_validity(self):
         # One of four remix-bun levels is capped and one noisy; r3 is left out.
-        cells = row(self.md, "1vcpu/remix-bun-cache-off", "### Flags per configuration")
-        self.assertEqual(cells[1:4], ["4", "25%", "25%"])
-        cells = row(self.md, "1vcpu/remix-bun-cache-off", "### Repetitions")
-        self.assertEqual(cells[5:8], ["2", "r1, r2", "r3: no line in runs.jsonl (still running?)"])
+        cells = row(self.md, "Remix on Bun", "### Flags")
+        self.assertEqual(cells[:7], ["Remix on Bun", "1", "1", "off", "4", "25%", "25%"])
+        cells = row(self.md, "Remix on Bun", "### Repetitions")
+        self.assertEqual(cells[5:8], ["2", "2", "repetition 3: no line in runs.jsonl (still running?)"])
         # 100 of 1100 requests at 1024 failed on oha's file-descriptor limit (the top two levels: 256, 1024).
-        cells = row(self.md, "1vcpu/remix-cache-off", "### Magnitudes")
-        self.assertEqual(cells[8:11], ["9.09", "0.00", "100"])
+        cells = row(self.md, "Remix on Node.js", "### Errors at the highest loads")
+        self.assertEqual(cells[7:10], ["9.09", "0.00", "100"])
+        # Reader-facing tables carry no data names; the data key maps them.
+        body = self.md[:self.md.index("## Data key")]
+        for name in ("remix-bun", "tuned", "1vcpu", "-w2", "cache-off"):
+            self.assertNotIn(name, body)
+        self.assertIn("| Remix on Bun | `remix-bun` |", self.md)
 
     def test_paired_ratios(self):
         # Peak: r1 200/100 (noisy), r2 400 (1024; the capped 256 is skipped) / 200 -> 2.00.
         # rps @256: r1 2.00, r2 capped. p99 @256: 10/40.
-        cells = row(self.md, "1vcpu", "### (a) Runtime")
-        self.assertEqual(cells[1:4], ["remix-cache-off", "remix-bun-cache-off", "2"])
-        self.assertEqual(cells[4], "2.00 †1")
-        self.assertEqual(cells[5], "2.00 †1 ‡1")
-        self.assertEqual(cells[7], "0.25 †1 ‡1")
-        cells = row(self.md, "1vcpu/remix-bun-cache-off", "## 2. Per configuration")
-        self.assertEqual(cells[2:4], ["300 (200–400) †1", "256, 1024"])
+        # Runtime effect: Bun ÷ Node.js, i.e. remix-bun over remix.
+        cells = row(self.md, "Remix", "### (a) Runtime")
+        self.assertEqual(cells[:5], ["Remix", "1", "off", "2.00 †1", "2.00 †1 ‡1"])
+        cells = row(self.md, "Remix", "p99 latency, ratio:")
+        self.assertEqual(cells[3], "0.25 †1 ‡1")
+        cells = row(self.md, "Remix on Bun", "### Throughput (req/s)")
+        self.assertEqual(cells[4:6], ["300 (200–400) †1", "256, 1,024"])
 
     def test_cluster(self):
-        cells = row(self.md, "2vcpu", "### (d) Cluster")
-        self.assertEqual(cells[4:7], ["2.00", "1.50", "2.00"])
+        cells = row(self.md, "Datastar on Bun", "### (d) Workers")
+        self.assertEqual(cells[1:5], ["on", "2.00", "1.50", "2.00"])
         # Worker split at 256: 5 and 20 CPU seconds -> 80 / 20 %, flagged; at 1024 an even split.
-        rows = [l for l in self.md.splitlines() if l.startswith("| 2vcpu/tuned-w2 | ")]
-        cells = [c for c in ([c.strip() for c in l.strip("|").split("|")] for l in rows) if c[1] in ("256", "1024")]
-        self.assertEqual([c[1:4] + c[6:] for c in cells],
-                         [["256", "1", "80.0 / 20.0", "a worker at 20.0 %"], ["1024", "1", "50.0 / 50.0", ""]])
+        section = self.md[self.md.index("Worker CPU split"):]
+        rows = [l for l in section.splitlines() if l.startswith("| Datastar on Bun | ")][:2]
+        cells = [[c.strip() for c in l.strip("|").split("|")] for l in rows]
+        self.assertEqual([c[1:3] + c[5:] for c in cells],
+                         [["256", "80.0 / 20.0", "a worker at 20.0 %"], ["1,024", "50.0 / 50.0", ""]])
 
 
 if __name__ == "__main__":

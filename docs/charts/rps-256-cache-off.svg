@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 624" width="420" height="624" role="img" aria-labelledby="rps-256-cache-off-t rps-256-cache-off-d" font-family="'Exo 2', system-ui, -apple-system, 'Segoe UI', sans-serif">
 <title id="rps-256-cache-off-t">Requests per second at 256 connections, page cache off</title>
-<desc id="rps-256-cache-off-d">Bar chart: successful requests per second at 256 connections, one app process, rendered-page cache off; higher is better. Bun, 1 vCPU: Datastar 762, Remix 497; Bun, 2 vCPUs: Datastar 762, Remix 1,000; Node, 1 vCPU: Datastar 274, Remix 216; Node, 2 vCPUs: Datastar 597, Remix 456; Go, 1 vCPU: Datastar 857; Go, 2 vCPUs: Datastar 1,736. Remix has no Go version. Median of all 5 repetitions of the 2026-12-09 timed run; oha, 256 connections, 15 s per level after a warmup; successful (2xx) responses per second, 0 % errors. One app process pinned to 1 or 2 vCPUs of an 8-vCPU AMD EPYC 9554P VM. Some repetitions saw &gt;2 % CPU steal and are kept. Remix has no Go version.</desc>
+<desc id="rps-256-cache-off-d">Bar chart: successful requests per second at 256 connections, one app process, rendered-page cache off; higher is better. Bun, 1 vCPU: Datastar 762, Remix 497; Bun, 2 vCPUs: Datastar 762, Remix 1,000; Node.js, 1 vCPU: Datastar 274, Remix 216; Node.js, 2 vCPUs: Datastar 597, Remix 456; Go, 1 vCPU: Datastar 857; Go, 2 vCPUs: Datastar 1,736. Remix has no Go version. Median of all 5 repetitions of the 2026-12-09 timed run; oha, 256 connections, 15 s per level after a warmup; successful (2xx) responses per second, 0 % errors. One app process pinned to 1 or 2 vCPUs of an 8-vCPU AMD EPYC 9554P VM. Some repetitions saw &gt;2 % CPU steal and are kept. Remix has no Go version.</desc>
 <rect width="420" height="624" fill="#06142a"/>
 <text x="16.0" y="26.0" font-size="17" fill="#f2f8ff" text-anchor="start" font-weight="700">Requests/s at 256 connections</text>
 <text x="16.0" y="46.0" font-size="12" fill="#7d97b8" text-anchor="start">Rendered-page cache OFF · one app process · higher is better</text>
@@ -53,19 +53,19 @@
 <text x="84.0" y="197.5" font-size="13" fill="#c9ddf2" text-anchor="end">Remix</text>
 <rect x="92" y="184.0" width="130.0" height="18" fill="#ff3c32"><title>Bun · 2 vCPUs, Remix: 1,000 req/s</title></rect>
 <text x="227.0" y="197.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">1,000</text>
-<text x="16.0" y="231.0" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">Node · 1 vCPU</text>
+<text x="16.0" y="231.0" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">Node.js · 1 vCPU</text>
 <text x="84.0" y="251.5" font-size="13" fill="#c9ddf2" text-anchor="end">Datastar</text>
-<rect x="92" y="238.0" width="35.6" height="18" fill="#5cc8ff"><title>Node · 1 vCPU, Datastar: 274 req/s</title></rect>
+<rect x="92" y="238.0" width="35.6" height="18" fill="#5cc8ff"><title>Node.js · 1 vCPU, Datastar: 274 req/s</title></rect>
 <text x="132.6" y="251.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">274</text>
 <text x="84.0" y="273.5" font-size="13" fill="#c9ddf2" text-anchor="end">Remix</text>
-<rect x="92" y="260.0" width="28.1" height="18" fill="#ff3c32"><title>Node · 1 vCPU, Remix: 216 req/s</title></rect>
+<rect x="92" y="260.0" width="28.1" height="18" fill="#ff3c32"><title>Node.js · 1 vCPU, Remix: 216 req/s</title></rect>
 <text x="125.1" y="273.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">216</text>
-<text x="16.0" y="307.0" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">Node · 2 vCPUs</text>
+<text x="16.0" y="307.0" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">Node.js · 2 vCPUs</text>
 <text x="84.0" y="327.5" font-size="13" fill="#c9ddf2" text-anchor="end">Datastar</text>
-<rect x="92" y="314.0" width="77.6" height="18" fill="#5cc8ff"><title>Node · 2 vCPUs, Datastar: 597 req/s</title></rect>
+<rect x="92" y="314.0" width="77.6" height="18" fill="#5cc8ff"><title>Node.js · 2 vCPUs, Datastar: 597 req/s</title></rect>
 <text x="174.6" y="327.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">597</text>
 <text x="84.0" y="349.5" font-size="13" fill="#c9ddf2" text-anchor="end">Remix</text>
-<rect x="92" y="336.0" width="59.3" height="18" fill="#ff3c32"><title>Node · 2 vCPUs, Remix: 456 req/s</title></rect>
+<rect x="92" y="336.0" width="59.3" height="18" fill="#ff3c32"><title>Node.js · 2 vCPUs, Remix: 456 req/s</title></rect>
 <text x="156.3" y="349.5" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">456</text>
 <text x="16.0" y="383.0" font-size="13" fill="#f2f8ff" text-anchor="start" font-weight="600">Go · 1 vCPU</text>
 <text x="84.0" y="403.5" font-size="13" fill="#c9ddf2" text-anchor="end">Datastar</text>

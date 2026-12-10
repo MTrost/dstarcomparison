@@ -11,7 +11,7 @@ a warmup, repetitions in shuffled order, and enough CPU and machine data to judg
 | `vcpu-probe.sh` | Usable capacity of the allocated vCPUs: a CPU-bound loop on one app vCPU, then on all of them |
 | `meta.sh` | `meta.json`: CPUs, kernel, Docker, image tag and ID, helper digests, runtime versions, commit, date |
 | `summary.py` | `summary.csv` and `summary.md`: median and min–max over repetitions, every flag |
-| `report.py` | `report.md` of a timed run (matrix, cwv, fullramp): validity first (capped: loadgen_saturated, oha_failed or store_changed; noisy: steal), per-configuration numbers, ratios paired by repetition (runtime, cache, 1 → 2 vCPUs, two workers), no ranking; `report_test.py` checks it on a synthetic tree |
+| `report.py` | `report.md` of a timed run (matrix, cwv, fullramp): Datastar against Remix at 256 connections first, then validity (capped: loadgen_saturated, oha_failed or store_changed; noisy: steal), per-configuration numbers, ratios paired by repetition (runtime, cache, 1 → 2 vCPUs, two workers), browser and full ramp, no ranking; apps named in plain words (Datastar on Bun, ...), store names only in its data key; `report_test.py` checks it on a synthetic tree |
 | `export.py` | Public copy of a timed run: an allowlisted projection of every result file in the same layout (`report.py` gives the same report on it), then a scan for host names, addresses, paths and credentials |
 | `cwv.sh` | One store, one tier: Core Web Vitals with bench.ts at each level of `CWV_LOADS`, idle and under oha load |
 | `cwv_summary.py` | `summary-cwv.csv` and `summary-cwv.md`: bench.ts's tables per tier × variant × level |
